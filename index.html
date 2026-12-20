@@ -157,14 +157,14 @@ nav.top a:hover{background:rgba(0,0,0,.08)}
 .pbox ul,.pbox ol{margin:0;padding-left:20px}.pbox li{margin:0 0 8px}
 .sub li{list-style:none;margin-left:-20px;padding:8px 0;border-bottom:1px solid var(--line)}
 .mini{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}
-.mini b{flex:none;font-family:Archivo;min-width:92px}
+.mini b{flex:none;font-family:Archivo;min-width:92px;max-width:42%}
 .pnav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
 .chips{display:none}
 @media(max-width:900px){.notes{grid-template-columns:minmax(0,1fr)}.side{display:none}.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:14px}.chips button{flex:none;min-height:44px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:700;padding:0 14px;cursor:pointer}.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.pgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="bab"><div class="wrap">
 <h2>Nota 20 bab</h2>
-<p class="lede">Pilih bab daripada senarai, atau gunakan carian di bahagian atas. Setiap bab ada subtopik DSKP, fakta yang mesti diingat, peristiwa penting dan sudut yang sering disoal.</p>
+<p class="lede">Pilih bab daripada senarai, atau gunakan carian di bahagian atas. Setiap bab ada subtopik DSKP, fakta yang mesti diingat, istilah, tokoh, peristiwa penting dan sudut yang sering disoal.</p>
 <div class="chips" id="chips"></div>
 <div class="notes"><nav class="side" id="side" aria-label="Senarai bab"></nav><article class="page" id="page" aria-live="polite"></article></div>
 </div></section>
@@ -651,6 +651,176 @@ const ES=[
  pts:[["Membasmi kemiskinan",["membasmi kemiskinan","kemiskinan"]],["Menyusun semula masyarakat",["menyusun semula","penyusunan semula"]],["FELDA / pembangunan tanah",["felda","felcra","tanah"]],["Rancangan Buku Hijau",["buku hijau"]],["Agensi kerajaan (MARA, PERNAS, PNB)",["mara","pernas","pnb","amanah saham"]],["Pembangunan wilayah",["wilayah","bandar baru","dara","kejora"]],["Pendidikan dan tenaga mahir",["pendidikan","biasiswa","kemahiran"]],["KBAT: sumbangan individu",["usahawan","berjimat","menabung","inovasi","rajin"]]]}
 ];
 
+/* ================= MORE MATERIAL ================= */
+const X={
+T4B1:{i:[["Daulat","Kuasa tertinggi raja yang dipercayai anugerah Tuhan"],["Derhaka","Perbuatan menentang atau mengingkari raja"],["Wilayah pengaruh","Kawasan yang mengakui naungan Melaka"],["Alat kebesaran","Lambang kedaulatan raja seperti nobat dan cogan"]],t:[["Parameswara","Pengasas Kesultanan Melayu Melaka"],["Tun Perak","Bendahara Melaka yang terkenal kerana kebijaksanaan pentadbiran"]]},
+T4B2:{i:[["Nasionalisme","Perasaan cinta dan taat kepada bangsa dan tanah air"],["Islah","Gerakan pembaharuan Islam"],["Pan-Islamisme","Idea menyatukan umat Islam sedunia"],["Golongan intelektual","Golongan berpendidikan yang memimpin kesedaran"]],t:[["Syed Syeikh al-Hadi","Tokoh gerakan Islah dan penulis"],["Mohd Eunos Abdullah","Pengasas Kesatuan Melayu Singapura"],["Ibrahim Haji Yaakob","Pemimpin Kesatuan Melayu Muda"],["Ishak Haji Muhammad","Wartawan dan penulis nasionalis, dikenali sebagai Pak Sako"]]},
+T4B3:{i:[["Kempeitai","Polis tentera Jepun"],["Bintang Tiga","Nama tempatan bagi MPAJA"],["Operasi Barbarossa","Serangan Jerman ke atas Kesatuan Soviet pada 1941"],["Force 136","Pasukan khas British yang membantu gerila menentang Jepun"]],t:[["Leftenan Adnan Saidi","Pegawai Rejimen Askar Melayu yang gugur di Bukit Candu, Pasir Panjang, 1942"],["Sybil Kathigasu","Jururawat di Perak yang membantu gerila"],["Albert Kwok","Pemimpin Pemberontakan Jesselton 1943"],["Tom Harrisson","Pegawai yang memimpin Operasi Semut di Sarawak"]]},
+T4B4:{i:[["BMA","Pentadbiran Tentera British selepas Jepun menyerah"],["Malayan Union","Gagasan British menyatukan Tanah Melayu di bawah seorang gabenor"],["Jus soli","Kewarganegaraan berdasarkan tempat lahir"],["Kongres Melayu","Perhimpunan persatuan Melayu menentang Malayan Union"]],t:[["Dato' Onn Jaafar","Presiden pertama UMNO"],["Sir Harold MacMichael","Mendapatkan tandatangan Raja-raja Melayu"],["Sir Edward Gent","Gabenor Malayan Union"],["Rosli Dhobi","Pejuang antipenyerahan Sarawak"]]},
+T4B5:{i:[["Jawatankuasa Kerja","Jawatankuasa wakil British, Raja Melayu dan UMNO yang merangka PTM 1948"],["Perlembagaan Rakyat","Cadangan perlembagaan oleh PUTERA-AMCJA"],["Hartal","Mogok seluruh negara oleh PUTERA-AMCJA pada 20 Oktober 1947"],["Pesuruhjaya Tinggi","Ketua pentadbiran British dalam PTM 1948"]],t:[["Ishak Haji Muhammad","Pemimpin PUTERA"],["Tan Cheng Lock","Pemimpin AMCJA"]]},
+T4B6:{i:[["Kampung baru","Penempatan baharu bagi penduduk yang dipindahkan di bawah Rancangan Briggs"],["Kawasan Putih","Kawasan bebas ancaman komunis; sekatan dilonggarkan"],["Home Guard","Pasukan pengawal kampung secara sukarela"],["Perang saraf","Usaha psikologi melemahkan semangat komunis"]],t:[["Sir Harold Briggs","Pengarah Operasi yang merangka Rancangan Briggs"],["Sir Gerald Templer","Pesuruhjaya Tinggi yang menekankan strategi memenangi hati dan fikiran rakyat"],["Sir Henry Gurney","Pesuruhjaya Tinggi yang dibunuh komunis pada 1951"],["Chin Peng","Setiausaha Agung Parti Komunis Malaya"]]},
+T4B7:{i:[["Sistem Ahli","Pemimpin tempatan dilantik mengetuai jabatan kerajaan"],["CLC","Jawatankuasa Hubungan Antara Kaum"],["Ordinan Pelajaran 1952","Undang-undang pendidikan berdasarkan Laporan Barnes dan Fenn-Wu"],["Laporan Razak","Laporan Jawatankuasa Pelajaran 1956"]],t:[["Tan Cheng Lock","Pengasas MCA pada 1949"],["Tun Abdul Razak","Pengerusi Jawatankuasa Pelajaran 1956"]]},
+T4B8:{i:[["Perikatan","Gabungan UMNO, MCA dan MIC"],["Majlis Perundangan Persekutuan","Badan perundangan PTM sebelum merdeka"],["Ketua Menteri","Ketua kerajaan tempatan selepas pilihan raya 1955"]],t:[["Tunku Abdul Rahman","Presiden UMNO dan Ketua Menteri pertama"],["Tan Cheng Lock","Presiden MCA"],["V. T. Sambanthan","Presiden MIC"]]},
+T4B9:{i:[["Suruhanjaya Reid","Suruhanjaya Perlembagaan Persekutuan 1956"],["Terma rujukan","Panduan tugas yang diberikan kepada Suruhanjaya Reid"],["Kontrak sosial","Persetujuan antara kaum tentang kewarganegaraan dan kedudukan istimewa"]],t:[["Lord Reid","Pengerusi suruhanjaya"],["Sir Ivor Jennings","Ahli dari Britain"],["Sir William McKell","Ahli dari Australia"],["B. Malik dan Hakim Abdul Hamid","Ahli dari India dan Pakistan"]]},
+T4B10:{i:[["Pemasyhuran kemerdekaan","Pengisytiharan rasmi kemerdekaan pada 31 Ogos 1957"],["Hari Kebangsaan","Sambutan ulang tahun kemerdekaan setiap 31 Ogos"]],t:[["Tunku Abdul Rahman","Membacakan pemasyhuran dan melaungkan Merdeka tujuh kali"],["Duke of Gloucester","Wakil Ratu Elizabeth II di majlis kemerdekaan"],["Tuanku Abdul Rahman","Yang di-Pertuan Agong pertama"]]},
+T5B1:{i:[["Kedaulatan","Kuasa tertinggi sesebuah negara ke atas wilayah dan rakyatnya"],["Kedaulatan antarabangsa","Pengiktirafan oleh negara lain"],["Kedaulatan undang-undang","Kuasa menggubal dan menguatkuasakan undang-undang"]],t:[["Jean Bodin","Ahli falsafah Perancis yang mengemukakan teori kedaulatan"],["Ibn Khaldun","Sarjana Islam yang membincangkan kuasa pemerintah"],["Tun Mohamed Salleh Abas","Bekas Ketua Hakim Negara"]]},
+T5B2:{i:[["Perkara 3","Islam agama bagi Persekutuan"],["Perkara 4","Perlembagaan sebagai undang-undang tertinggi"],["Perkara 152","Bahasa Melayu bahasa kebangsaan"],["Perkara 153","Kedudukan istimewa Melayu dan Bumiputera Sabah dan Sarawak"]],t:[]},
+T5B3:{i:[["Raja berperlembagaan","Raja memerintah mengikut peruntukan perlembagaan"],["Semak dan imbang","Setiap badan pemerintahan mengawal kuasa badan lain"],["Kuasa budi bicara","Kuasa raja bertindak tanpa nasihat dalam perkara tertentu"]],t:[["Tuanku Abdul Rahman","Yang di-Pertuan Agong pertama (1957)"]]},
+T5B4:{i:[["Jadual Kesembilan","Senarai pembahagian kuasa Persekutuan dan Negeri"],["Senarai Bersama","Perkara di bawah kuasa Persekutuan dan Negeri"],["Majlis Tanah Negara","Majlis yang menyelaras dasar tanah"]],t:[]},
+T5B5:{i:[["JSKM","Jawatankuasa Setia Kawan Malaysia"],["Suruhanjaya Cobbold","Suruhanjaya yang meninjau pendapat rakyat Sabah dan Sarawak"],["Jawatankuasa Antara Kerajaan","Jawatankuasa merangka perlembagaan bagi Sabah dan Sarawak"],["Konfrontasi","Penentangan Indonesia terhadap Malaysia 1963 hingga 1966"]],t:[["Lord Cobbold","Pengerusi Suruhanjaya Cobbold"],["Lord Lansdowne","Pengerusi Jawatankuasa Antara Kerajaan"],["Lee Kuan Yew","Perdana Menteri Singapura"],["Donald Stephens","Pemimpin Sabah, kemudian dikenali sebagai Tun Fuad Stephens"]]},
+T5B6:{i:[["MAGERAN","Majlis Gerakan Negara selepas 13 Mei 1969"],["RMK1","Rancangan Malaysia Pertama 1966 hingga 1970"],["Strategi COIN","Strategi menentang pemberontakan komunis"]],t:[["Tun Abdul Razak","Pengarah MAGERAN"],["Lee Kuan Yew","Pemimpin PAP ketika pemisahan Singapura"]]},
+T5B7:{i:[["Integrasi nasional","Proses menyatukan masyarakat berbilang kaum"],["Dasar Kebudayaan Kebangsaan","Dasar budaya berasaskan Kongres Kebudayaan Kebangsaan 1971"],["Falsafah Pendidikan Kebangsaan","Asas matlamat pendidikan negara"]],t:[["Tun Abdul Razak","Perdana Menteri ketika Rukun Negara dan DEB diperkenalkan"]]},
+T5B8:{i:[["Serampang dua mata","Dua matlamat DEB: membasmi kemiskinan dan menyusun semula masyarakat"],["FELDA","Lembaga Kemajuan Tanah Persekutuan"],["Wawasan 2020","Matlamat menjadi negara maju menjelang 2020"]],t:[["Tun Abdul Razak","Melancarkan DEB"],["Tun Dr Mahathir Mohamad","Memperkenalkan Wawasan 2020 dan DPN"]]},
+T5B9:{i:[["ZOPFAN","Zon Aman, Bebas dan Berkecuali"],["NAM","Pergerakan Negara-negara Berkecuali"],["OIC","Pertubuhan Kerjasama Islam"],["Rancangan Colombo","Program bantuan teknikal dan pendidikan Komanwel"]],t:[["Tunku Abdul Rahman","Setiausaha Agung pertama OIC"],["Razali Ismail","Presiden Perhimpunan Agung PBB 1996 hingga 1997"]]},
+T5B10:{i:[["Pemerdagangan orang","Pemindahan manusia secara paksa untuk eksploitasi"],["Deklarasi Langkawi","Deklarasi Komanwel tentang alam sekitar, 1989"],["Warisan sejagat","Konsep Antartika untuk manfaat semua manusia"]],t:[]}
+};
+
+EV.push(
+{y:"1906",s:1906,t:"Akhbar Al-Imam diterbitkan",b:"T4B2",d:"Majalah Islah di Singapura yang menyeru umat Islam berubah dan maju.",sb:["Pengaruh gerakan Islah Timur Tengah"],kn:["Kesedaran golongan agama","Asas nasionalisme melalui media cetak"]},
+{y:"Feb 1942",s:1942.1,t:"Pertempuran Bukit Candu",b:"T4B3",d:"Rejimen Askar Melayu di bawah Leftenan Adnan Saidi mempertahankan Pasir Panjang.",sb:["Kemaraan Jepun ke Singapura"],kn:["Simbol keberanian dan patriotisme"]},
+{y:"Okt 1943",s:1943.8,t:"Pemberontakan Jesselton",b:"T4B3",d:"Penduduk Sabah dipimpin Albert Kwok bangkit menentang Jepun.",sb:["Kekejaman dan penindasan Jepun"],kn:["Dipatahkan Jepun, tetapi menunjukkan semangat menentang"]},
+{y:"20 Okt 1947",s:1947.8,t:"Hartal PUTERA-AMCJA",b:"T4B5",d:"Mogok seluruh negara membantah cadangan Persekutuan dan menyokong Perlembagaan Rakyat.",sb:["Cadangan PUTERA-AMCJA ditolak British"],kn:["British tetap meneruskan PTM 1948"]},
+{y:"1949",s:1949.2,t:"MCA ditubuhkan",b:"T4B7",d:"Persatuan Cina Malaya ditubuhkan oleh Tan Cheng Lock.",sb:["Membantu penduduk kampung baru","Menyatukan masyarakat Cina"],kn:["Kemudian bekerjasama dengan UMNO dalam Perikatan"]},
+{y:"Okt 1951",s:1951.8,t:"Henry Gurney dibunuh",b:"T4B6",d:"Pesuruhjaya Tinggi British dibunuh dalam serangan hendap komunis di Bukit Fraser.",sb:["Keganasan komunis"],kn:["Gerald Templer dilantik pada 1952 dengan strategi memenangi hati rakyat"]},
+{y:"1 Sep 1962",s:1962.7,t:"Referendum Singapura",b:"T5B5",d:"Rakyat Singapura mengundi tentang bentuk penyertaan dalam Malaysia.",sb:["Perlu persetujuan rakyat"],kn:["Singapura menyertai Malaysia pada 1963"]},
+{y:"11 Ogos 1966",s:1966.6,t:"Konfrontasi berakhir",b:"T5B5",d:"Malaysia dan Indonesia menandatangani perjanjian damai di Jakarta.",sb:["Perubahan kepimpinan di Indonesia","Rundingan Bangkok"],kn:["Hubungan pulih; membuka jalan kepada ASEAN 1967"]},
+{y:"1989",s:1989,t:"Deklarasi Langkawi",b:"T5B10",d:"Deklarasi Komanwel tentang alam sekitar di Langkawi.",sb:["Kebimbangan isu alam sekitar global"],kn:["Malaysia diiktiraf sebagai suara negara membangun"]},
+{y:"1996",s:1996,t:"Akta Pendidikan 1996",b:"T5B7",d:"Menggantikan Akta Pelajaran 1961 dan memperkukuh sistem pendidikan kebangsaan.",sb:["Keperluan pendidikan bertaraf dunia"],kn:["Bahasa Melayu kekal bahasa pengantar utama"]}
+);
+EV.sort((a,b)=>a.s-b.s);
+
+CARDS.push(
+["T4B1","Apakah maksud derhaka?","Perbuatan menentang atau mengingkari raja."],
+["T4B1","Siapakah Bendahara Melaka yang terkenal dengan kebijaksanaannya?","Tun Perak."],
+["T4B2","Majalah Islah yang diterbitkan di Singapura pada 1906?","Al-Imam."],
+["T4B2","Siapakah Pak Sako?","Ishak Haji Muhammad, wartawan dan penulis nasionalis."],
+["T4B2","Tokoh nasionalis Filipina yang menulis Noli Me Tangere?","Jose Rizal."],
+["T4B3","Di manakah Leftenan Adnan Saidi gugur?","Bukit Candu, Pasir Panjang, Singapura (1942)."],
+["T4B3","Siapakah pemimpin Pemberontakan Jesselton 1943?","Albert Kwok."],
+["T4B3","Apakah Kempeitai?","Polis tentera Jepun."],
+["T4B4","Di manakah Kongres Melayu pertama diadakan pada Mac 1946?","Kelab Sultan Sulaiman, Kampung Baru, Kuala Lumpur."],
+["T4B4","Apakah prinsip kewarganegaraan Malayan Union?","Jus soli, iaitu berdasarkan tempat lahir."],
+["T4B5","Apakah hartal 20 Oktober 1947?","Mogok seluruh negara oleh PUTERA-AMCJA."],
+["T4B5","Siapakah pemimpin AMCJA?","Tan Cheng Lock."],
+["T4B6","Siapakah Pesuruhjaya Tinggi yang dibunuh komunis pada 1951?","Sir Henry Gurney."],
+["T4B6","Strategi utama Sir Gerald Templer?","Memenangi hati dan fikiran rakyat."],
+["T4B6","Apakah Kawasan Putih?","Kawasan bebas ancaman komunis; peraturan darurat dilonggarkan."],
+["T4B7","Siapakah pengasas MCA (1949)?","Tan Cheng Lock."],
+["T4B7","Apakah Laporan Razak?","Laporan Jawatankuasa Pelajaran 1956, asas sistem pendidikan kebangsaan."],
+["T4B8","Parti yang memenangi satu-satunya kerusi bukan Perikatan pada 1955?","PAS (kerusi Krian, Perak)."],
+["T4B8","Komponen Parti Perikatan?","UMNO, MCA dan MIC."],
+["T4B9","Ahli Suruhanjaya Reid dari Australia?","Sir William McKell."],
+["T4B9","Apakah kontrak sosial?","Persetujuan antara kaum tentang kewarganegaraan dan kedudukan istimewa Melayu."],
+["T4B10","Berapa kali Tunku melaungkan Merdeka?","Tujuh kali."],
+["T4B10","Siapakah wakil Ratu Elizabeth II pada majlis kemerdekaan?","Duke of Gloucester."],
+["T4B10","Siapakah Yang di-Pertuan Agong pertama?","Tuanku Abdul Rahman ibni Tuanku Muhammad (Negeri Sembilan)."],
+["T5B1","Siapakah tokoh Perancis yang mengemukakan teori kedaulatan?","Jean Bodin."],
+["T5B1","Apakah maksud kedaulatan antarabangsa?","Pengiktirafan sesebuah negara oleh negara lain."],
+["T5B2","Perkara 153 Perlembagaan Persekutuan?","Kedudukan istimewa orang Melayu dan Bumiputera Sabah dan Sarawak."],
+["T5B2","Perkara 152 Perlembagaan Persekutuan?","Bahasa Melayu sebagai bahasa kebangsaan."],
+["T5B2","Perkara 3 Perlembagaan Persekutuan?","Islam agama bagi Persekutuan."],
+["T5B3","Siapakah yang memilih Yang di-Pertuan Agong?","Majlis Raja-Raja."],
+["T5B3","Tempoh jawatan Yang di-Pertuan Agong?","Lima tahun."],
+["T5B4","Apakah Senarai Bersama?","Perkara di bawah kuasa Kerajaan Persekutuan dan Negeri, contohnya kebajikan dan biasiswa."],
+["T5B4","Peranan kerajaan tempatan?","Mengurus perkhidmatan setempat seperti kebersihan, lampu jalan dan lesen perniagaan."],
+["T5B5","Siapakah pengerusi Jawatankuasa Antara Kerajaan?","Lord Lansdowne."],
+["T5B5","Bila Konfrontasi berakhir?","11 Ogos 1966, perjanjian damai ditandatangani di Jakarta."],
+["T5B6","Siapakah Pengarah MAGERAN?","Tun Abdul Razak."],
+["T5B6","Tempoh Rancangan Malaysia Pertama?","1966 hingga 1970."],
+["T5B7","Bilakah UKM ditubuhkan?","1970."],
+["T5B7","Kongres yang menghasilkan Dasar Kebudayaan Kebangsaan?","Kongres Kebudayaan Kebangsaan 1971."],
+["T5B8","Siapakah yang memperkenalkan Wawasan 2020?","Tun Dr Mahathir Mohamad, pada 1991."],
+["T5B8","Agensi yang mengurus Amanah Saham Nasional?","Permodalan Nasional Berhad (PNB)."],
+["T5B9","Rakyat Malaysia yang menjadi Presiden Perhimpunan Agung PBB?","Razali Ismail (1996 hingga 1997)."],
+["T5B9","Apakah Rancangan Colombo?","Program Komanwel untuk bantuan teknikal, latihan dan pendidikan."],
+["T5B10","Bilakah tsunami melanda Aceh dan Sri Lanka?","26 Disember 2004."],
+["T5B10","Kedudukan yang diperjuangkan Malaysia bagi Antartika?","Warisan sejagat untuk manfaat semua manusia."]
+);
+
+QS.push(
+["T4B1","Hukum Kanun Melaka juga dikenali sebagai",["Undang-undang Darat Melaka","Undang-Undang Laut Melaka","Undang-undang 99 Perak","Hukum Kanun Pahang"],0,"Hukum Kanun Melaka mengatur hal ehwal di darat, manakala Undang-Undang Laut Melaka mengatur pelayaran."],
+["T4B1","Pembesar yang mengetuai angkatan laut Melaka ialah",["Temenggung","Bendahara","Laksamana","Syahbandar"],2,"Laksamana mengetuai angkatan laut dan mengawal perairan."],
+["T4B1","Konsep daulat merujuk kepada",["Kuasa tertinggi raja","Hak rakyat memilih raja","Cukai pelabuhan","Undang-undang laut"],0,"Daulat ialah kuasa tertinggi raja; menentangnya dianggap derhaka."],
+["T4B2","Majalah Al-Imam (1906) berkait rapat dengan",["Gerakan Islah","Kesatuan Melayu Muda","Parti Komunis Malaya","Malayan Union"],0,"Al-Imam menyebarkan idea pembaharuan Islam."],
+["T4B2","Tokoh nasionalis Filipina yang menulis Noli Me Tangere ialah",["Sukarno","Jose Rizal","Ho Chi Minh","Aung San"],1,"Novel Jose Rizal mengkritik pemerintahan Sepanyol."],
+["T4B2","Kesatuan Melayu Singapura ditubuhkan pada tahun",["1906","1926","1938","1946"],1,"KMS ditubuhkan pada 1926 oleh Mohd Eunos Abdullah."],
+["T4B3","Leftenan Adnan Saidi bertempur menentang Jepun di",["Kota Bharu","Bukit Candu","Jesselton","Kuching"],1,"Pertempuran Bukit Candu di Pasir Panjang, Singapura, pada Februari 1942."],
+["T4B3","Pemberontakan Jesselton 1943 dipimpin oleh",["Albert Kwok","Rosli Dhobi","Tom Harrisson","Gurchan Singh"],0,"Albert Kwok memimpin penduduk Sabah menentang Jepun."],
+["T4B3","Operasi Barbarossa ialah serangan Jerman ke atas",["Britain","Perancis","Kesatuan Soviet","Poland"],2,"Jerman menyerang Kesatuan Soviet pada 1941; kegagalannya melemahkan Jerman."],
+["T4B4","Malayan Union tidak merangkumi",["Pulau Pinang","Melaka","Singapura","Negeri-negeri Melayu Bersekutu"],2,"Singapura ditadbir berasingan sebagai tanah jajahan mahkota."],
+["T4B4","Prinsip kewarganegaraan Malayan Union ialah",["Jus sanguinis","Jus soli","Naturalisasi sahaja","Keturunan Melayu sahaja"],1,"Jus soli memberi kewarganegaraan berdasarkan tempat lahir."],
+["T4B4","Gabenor Sarawak yang dibunuh pada 1949 ialah",["Duncan Stewart","Charles Arden-Clarke","Edward Gent","Henry Gurney"],0,"Duncan Stewart dibunuh oleh Rosli Dhobi di Sibu."],
+["T4B5","Hartal pada 20 Oktober 1947 dianjurkan oleh",["UMNO","PUTERA-AMCJA","MCA","Raja-raja Melayu"],1,"Hartal membantah cadangan Persekutuan dan menyokong Perlembagaan Rakyat."],
+["T4B5","Berbanding Malayan Union, syarat kewarganegaraan PTM 1948",["Lebih longgar","Lebih ketat","Sama sahaja","Dihapuskan"],1,"Syarat diperketat untuk melindungi kedudukan orang Melayu."],
+["T4B5","Perlembagaan Rakyat dikemukakan oleh",["Jawatankuasa Kerja","PUTERA-AMCJA","Suruhanjaya Reid","Majlis Raja-Raja"],1,"Ia ialah cadangan alternatif kepada perlembagaan PTM 1948."],
+["T4B6","Pesuruhjaya Tinggi yang menekankan strategi memenangi hati dan fikiran rakyat ialah",["Sir Henry Gurney","Sir Gerald Templer","Sir Edward Gent","Sir Harold Briggs"],1,"Templer dilantik pada 1952 selepas Gurney dibunuh."],
+["T4B6","Sir Henry Gurney dibunuh komunis pada 1951 di",["Sungai Siput","Bukit Fraser","Baling","Kuala Lumpur"],1,"Beliau terbunuh dalam serangan hendap dalam perjalanan ke Bukit Fraser."],
+["T4B6","Kawasan Putih ialah kawasan yang",["Bebas daripada ancaman komunis","Dikuasai komunis","Dijadikan kampung baru","Dikenakan perintah berkurung 24 jam"],0,"Sekatan darurat dilonggarkan di Kawasan Putih sebagai galakan kepada penduduk."],
+["T4B7","MCA ditubuhkan pada 1949 oleh",["V. T. Sambanthan","Tan Cheng Lock","Lee Kuan Yew","Tan Siew Sin"],1,"Tan Cheng Lock menubuhkan MCA, antara lain untuk membantu penduduk kampung baru."],
+["T4B7","Laporan Jawatankuasa Pelajaran 1956 juga dikenali sebagai",["Laporan Barnes","Laporan Razak","Laporan Rahman Talib","Laporan Fenn-Wu"],1,"Laporan Razak menjadi asas sistem pendidikan kebangsaan."],
+["T4B7","Laporan Woodhead 1955 berkaitan pendidikan di",["Singapura","Sarawak dan Sabah","Semenanjung sahaja","Brunei"],1,"Laporan ini mengkaji sistem pendidikan di Sarawak dan Sabah."],
+["T4B8","Kerjasama UMNO dan MCA bermula dalam pilihan raya",["Majlis Perbandaran Kuala Lumpur 1952","Umum 1955","Umum 1959","Negeri 1954"],0,"Kejayaan 1952 melahirkan Parti Perikatan."],
+["T4B8","Satu-satunya kerusi yang tidak dimenangi Perikatan pada 1955 dimenangi oleh",["PAS","Parti Negara","IMP","Parti Buruh"],0,"PAS memenangi kerusi Krian di Perak."],
+["T4B8","Ketua Menteri pertama Persekutuan Tanah Melayu ialah",["Dato' Onn Jaafar","Tunku Abdul Rahman","Tun Abdul Razak","Tan Cheng Lock"],1,"Tunku dilantik selepas kemenangan Perikatan dalam pilihan raya 1955."],
+["T4B9","Ahli Suruhanjaya Reid dari Australia ialah",["Sir Ivor Jennings","Sir William McKell","B. Malik","Hakim Abdul Hamid"],1,"Ahli lain: Jennings (Britain), Malik (India), Abdul Hamid (Pakistan)."],
+["T4B9","Rombongan kemerdekaan ke London pada 1956 diketuai oleh",["Tunku Abdul Rahman","Dato' Onn Jaafar","Tan Cheng Lock","Tun Abdul Razak"],0,"Rombongan terdiri daripada wakil Raja-raja Melayu dan Parti Perikatan."],
+["T4B9","Ahli-ahli Suruhanjaya Reid berasal dari negara",["ASEAN","Komanwel","Liga Arab","Kesatuan Eropah"],1,"Ahlinya dari Britain, Australia, India dan Pakistan."],
+["T4B10","Tunku Abdul Rahman melaungkan Merdeka sebanyak",["Tiga kali","Lima kali","Tujuh kali","Sembilan kali"],2,"Laungan tujuh kali menjadi detik bersejarah di Stadium Merdeka."],
+["T4B10","Wakil Ratu Elizabeth II pada majlis kemerdekaan ialah",["Lord Reid","Duke of Gloucester","Sir Donald MacGillivray","Lord Cobbold"],1,"Duke of Gloucester menyerahkan dokumen kemerdekaan."],
+["T4B10","Yang di-Pertuan Agong pertama berasal dari negeri",["Selangor","Negeri Sembilan","Johor","Perak"],1,"Tuanku Abdul Rahman ibni Tuanku Muhammad, Yang di-Pertuan Besar Negeri Sembilan."],
+["T5B1","Tokoh Perancis yang mengemukakan teori kedaulatan ialah",["Jean Bodin","Aristotle","Ibn Khaldun","Montesquieu"],0,"Jean Bodin menekankan kuasa tertinggi pemerintah."],
+["T5B1","Kedaulatan antarabangsa bermaksud",["Pengiktirafan oleh negara lain","Kuasa raja tradisional","Kuasa mahkamah","Hak mengundi"],0,"Negara berdaulat diiktiraf dan boleh menjalin hubungan diplomatik."],
+["T5B1","Salah satu kepentingan mewujudkan negara berdaulat ialah",["Kemakmuran ekonomi","Bergantung kepada kuasa asing","Mengurangkan pentadbiran","Menghapuskan sempadan"],0,"Kepentingan lain: pentadbiran berkesan, kesejahteraan sosial, hubungan luar."],
+["T5B2","Perkara 153 Perlembagaan Persekutuan berkaitan",["Bahasa kebangsaan","Kedudukan istimewa Melayu dan Bumiputera","Agama Islam","Kewarganegaraan"],1,"Perkara 152 bahasa, Perkara 3 agama Islam."],
+["T5B2","Perkara 152 Perlembagaan Persekutuan berkaitan",["Bahasa Melayu sebagai bahasa kebangsaan","Kedudukan Raja","Pilihan raya","Kerajaan tempatan"],0,"Bahasa lain boleh digunakan dan dipelajari tanpa sekatan."],
+["T5B2","Perlembagaan Persekutuan ialah undang-undang tertinggi negara menurut",["Perkara 3","Perkara 4","Perkara 152","Perkara 153"],1,"Undang-undang yang bercanggah dengan perlembagaan terbatal."],
+["T5B3","Yang di-Pertuan Agong dipilih oleh",["Rakyat","Parlimen","Majlis Raja-Raja","Perdana Menteri"],2,"Pemilihan dibuat oleh Majlis Raja-Raja secara bergilir."],
+["T5B3","Tempoh jawatan Yang di-Pertuan Agong ialah",["Tiga tahun","Empat tahun","Lima tahun","Seumur hidup"],2,"Yang di-Pertuan Agong memegang jawatan selama lima tahun."],
+["T5B3","Badan eksekutif di peringkat Persekutuan diketuai oleh",["Ketua Hakim Negara","Perdana Menteri","Speaker Dewan Rakyat","Ketua Setiausaha Negara"],1,"Perdana Menteri mengetuai Jemaah Menteri."],
+["T5B4","Sistem persekutuan pertama di Tanah Melayu ialah",["Negeri-negeri Melayu Bersekutu 1896","Malayan Union 1946","PTM 1948","Malaysia 1963"],0,"NNMB menyatukan Perak, Selangor, Negeri Sembilan dan Pahang."],
+["T5B4","Majlis yang menyelaras dasar tanah antara Persekutuan dan Negeri ialah",["Majlis Raja-Raja","Majlis Tanah Negara","Majlis Keselamatan Negara","Majlis Perbandaran"],1,"Ia ialah majlis yang diperuntukkan dalam perlembagaan."],
+["T5B4","Contoh perkara di bawah Senarai Negeri ialah",["Pertahanan","Tanah","Hubungan luar","Kewangan negara"],1,"Tanah, agama Islam, pertanian dan perhutanan di bawah kuasa negeri."],
+["T5B5","Jawatankuasa Antara Kerajaan dipengerusikan oleh",["Lord Cobbold","Lord Lansdowne","Lord Reid","Lord Mountbatten"],1,"Ia merangka peruntukan perlembagaan bagi Sabah dan Sarawak."],
+["T5B5","Konfrontasi berakhir dengan perjanjian damai pada",["1963","1965","1966","1967"],2,"Perjanjian ditandatangani di Jakarta pada 11 Ogos 1966."],
+["T5B5","Antara sebab Brunei tidak menyertai Malaysia ialah",["Isu kedudukan Sultan dan hasil minyak","Tiada sempadan","Bantahan Thailand","Brunei sudah merdeka"],0,"Brunei bimbang tentang kedudukan Sultan dan kawalan hasil minyak."],
+["T5B6","Pengarah MAGERAN ialah",["Tunku Abdul Rahman","Tun Abdul Razak","Tun Dr Ismail","Tun Hussein Onn"],1,"Tun Abdul Razak mentadbir negara melalui MAGERAN selepas 13 Mei 1969."],
+["T5B6","Tempoh Rancangan Malaysia Pertama ialah",["1956 hingga 1960","1961 hingga 1965","1966 hingga 1970","1971 hingga 1975"],2,"RMK1 ialah rancangan lima tahun pertama selepas pembentukan Malaysia."],
+["T5B6","Tugu Negara dibom oleh pengganas komunis pada tahun",["1969","1975","1985","1989"],1,"Pengeboman Tugu Negara berlaku pada 1975."],
+["T5B7","Universiti Kebangsaan Malaysia ditubuhkan pada",["1957","1962","1970","1980"],2,"UKM menjadi pusat keilmuan dalam bahasa Melayu."],
+["T5B7","Prinsip pertama Rukun Negara ialah",["Kesetiaan kepada Raja dan Negara","Kepercayaan kepada Tuhan","Keluhuran Perlembagaan","Kedaulatan Undang-undang"],1,"Kepercayaan kepada Tuhan ialah prinsip pertama."],
+["T5B7","Kejohanan sukan antara negeri yang memupuk perpaduan ialah",["SUKMA","Sukan SEA","Sukan Olimpik","Piala Thomas"],0,"SUKMA (Sukan Malaysia) menghimpunkan atlet dari semua negeri."],
+["T5B8","Wawasan 2020 diperkenalkan oleh",["Tun Abdul Razak","Tun Hussein Onn","Tun Dr Mahathir Mohamad","Tun Abdullah Ahmad Badawi"],2,"Wawasan 2020 diperkenalkan pada 1991."],
+["T5B8","Tempoh Dasar Pembangunan Nasional ialah",["1971 hingga 1990","1991 hingga 2000","2001 hingga 2010","1981 hingga 1990"],1,"DPN menggantikan DEB."],
+["T5B8","Agensi yang mengurus Amanah Saham Nasional ialah",["FELDA","MARA","PNB","DBP"],2,"PNB meningkatkan pemilikan modal saham Bumiputera."],
+["T5B9","ZOPFAN diisytiharkan pada 1971 di",["Bangkok","Jakarta","Kuala Lumpur","Manila"],2,"Deklarasi Kuala Lumpur menjadikan Asia Tenggara zon aman, bebas dan berkecuali."],
+["T5B9","Rakyat Malaysia yang menjadi Presiden Perhimpunan Agung PBB ialah",["Razali Ismail","Tunku Abdul Rahman","Ghazali Shafie","Syed Hamid Albar"],0,"Razali Ismail memegang jawatan itu pada 1996 hingga 1997."],
+["T5B9","Rancangan Colombo berkaitan dengan",["Bantuan teknikal dan pendidikan Komanwel","Pakatan ketenteraan","Perdagangan bebas ASEAN","Misi pengaman PBB"],0,"Ramai pelajar Malaysia melanjutkan pelajaran melalui Rancangan Colombo."],
+["T5B10","Malaysia memperjuangkan Antartika sebagai",["Wilayah milik negara maju","Warisan sejagat","Kawasan perlombongan","Pangkalan tentera"],1,"Malaysia mahu Antartika dimanfaatkan oleh semua manusia."],
+["T5B10","Tsunami yang melanda Aceh dan Sri Lanka berlaku pada",["1997","2004","2008","2011"],1,"Tsunami pada 26 Disember 2004; Malaysia menghantar bantuan kemanusiaan."],
+["T5B10","Antara usaha Malaysia dalam hubungan ekonomi antarabangsa ialah",["Mengantarabangsakan sistem kewangan Islam","Menutup pasaran","Menghapuskan eksport","Keluar daripada ASEAN"],0,"Malaysia menjadi hab kewangan Islam antarabangsa."]
+);
+
+ES.push(
+{b:"T4B1",q:"Kesultanan Melayu Melaka mempunyai sistem pentadbiran yang tersusun.",parts:["(a) Huraikan peranan Pembesar Empat Lipatan. [8 markah]","(b) Jelaskan kandungan Hukum Kanun Melaka. [6 markah]","(c) Apakah iktibar daripada sistem pentadbiran Melaka kepada negara hari ini? [6 markah]"],
+ pts:[["Bendahara: ketua pentadbiran / penasihat sultan",["bendahara"]],["Penghulu Bendahari: perbendaharaan / ketua syahbandar",["penghulu bendahari","perbendaharaan"]],["Temenggung: keamanan dalam negeri",["temenggung"]],["Laksamana: angkatan laut",["laksamana"]],["Bidang kuasa sultan dan pembesar",["bidang kuasa","pantang larang","kuasa sultan"]],["Jenayah dan hukuman",["jenayah","hukuman"]],["Kekeluargaan / ekonomi",["kekeluargaan","perkahwinan","timbangan","jual beli"]],["KBAT: kecekapan / kestabilan pentadbiran",["cekap","stabil","teratur","berkesan"]]]},
+{b:"T4B3",q:"Penduduk tempatan bangkit menentang pendudukan Jepun.",parts:["(a) Jelaskan sebab kedatangan Jepun ke negara kita. [4 markah]","(b) Huraikan gerakan penentangan terhadap Jepun. [10 markah]","(c) Apakah nilai yang boleh dicontohi daripada pejuang tanah air? [6 markah]"],
+ pts:[["Bahan mentah (bijih timah, getah)",["bahan mentah","bijih timah","getah"]],["Kepentingan strategik",["strategik","pangkalan"]],["Rejimen Askar Melayu / Bukit Candu",["askar melayu","adnan","bukit candu"]],["MPAJA dan Force 136",["mpaja","force 136","bintang tiga"]],["Operasi Semut di Sarawak",["operasi semut","sarawak"]],["Pemberontakan Jesselton di Sabah",["jesselton","albert kwok"]],["Penentangan individu (Sybil Kathigasu)",["sybil","kathigasu","gurchan"]],["KBAT: berani / berkorban / patriotik",["berani","berkorban","patriotik","cinta akan negara"]]]},
+{b:"T4B5",q:"Persekutuan Tanah Melayu 1948 menggantikan Malayan Union.",parts:["(a) Nyatakan faktor pembentukan PTM 1948. [4 markah]","(b) Huraikan ciri-ciri PTM 1948. [10 markah]","(c) Mengapakah rundingan menjadi cara terbaik menyelesaikan konflik? [6 markah]"],
+ pts:[["Penentangan orang Melayu terhadap Malayan Union",["penentangan","bantahan","malayan union"]],["Cadangan Raja Melayu dan UMNO / Jawatankuasa Kerja",["jawatankuasa kerja","umno","raja-raja"]],["Sokongan pegawai British bersara",["pegawai british","swettenham"]],["Pesuruhjaya Tinggi British",["pesuruhjaya tinggi"]],["Kuasa Raja Melayu dikembalikan",["kuasa raja","raja-raja melayu"]],["Syarat kewarganegaraan diperketat",["kewarganegaraan","warganegara"]],["Majlis Perundangan / Majlis Mesyuarat Kerja",["majlis perundangan","majlis mesyuarat"]],["KBAT: rundingan elak pertumpahan darah",["rundingan","aman","damai","persefahaman"]]]},
+{b:"T4B7",q:"Sistem pendidikan kebangsaan mula dibina sebelum merdeka.",parts:["(a) Huraikan peruntukan Ordinan Pelajaran 1952. [8 markah]","(b) Jelaskan bagaimana Laporan Woodhead 1955 memperkukuh pendidikan di Sarawak dan Sabah. [6 markah]","(c) Mengapakah pendidikan penting dalam memupuk perpaduan? [6 markah]"],
+ pts:[["Berasaskan Laporan Barnes dan Fenn-Wu",["barnes","fenn-wu","fenn wu"]],["Sekolah kebangsaan",["sekolah kebangsaan"]],["Bahasa Melayu dan Inggeris",["bahasa melayu","bahasa inggeris"]],["Bahasa Cina dan Tamil sebagai bahasa ketiga",["bahasa cina","tamil","bahasa ketiga"]],["Woodhead: pendidikan di Sarawak dan Sabah",["woodhead","sarawak","sabah"]],["Latihan guru / kemudahan sekolah",["guru","maktab","kemudahan"]],["Bahasa Inggeris sebagai bahasa pengantar",["pengantar"]],["KBAT: perpaduan / persefahaman kaum",["perpadu","persefahaman","bersatu"]]]},
+{b:"T4B9",q:"Suruhanjaya Reid menggubal Perlembagaan Persekutuan Tanah Melayu 1957.",parts:["(a) Nyatakan terma rujukan Suruhanjaya Reid. [6 markah]","(b) Huraikan intipati Perlembagaan 1957. [8 markah]","(c) Mengapakah kontrak sosial perlu dihormati? [6 markah]"],
+ pts:[["Kerajaan persekutuan / kerajaan pusat yang kuat",["persekutuan","kerajaan pusat"]],["Kedudukan Raja-raja Melayu",["raja","sultan"]],["Kerakyatan yang sama",["kerakyatan","kewarganegaraan"]],["Kedudukan istimewa Melayu dan kepentingan sah kaum lain",["kedudukan istimewa","kepentingan sah"]],["Islam agama Persekutuan",["islam"]],["Bahasa Melayu bahasa kebangsaan",["bahasa melayu","bahasa kebangsaan"]],["Demokrasi berparlimen / raja berperlembagaan",["demokrasi","parlimen","raja berperlembagaan"]],["KBAT: perpaduan / keharmonian",["perpadu","harmoni","stabil"]]]},
+{b:"T5B1",q:"Kedaulatan negara perlu dipertahankan oleh setiap rakyat.",parts:["(a) Nyatakan ciri-ciri negara berdaulat. [4 markah]","(b) Huraikan kepentingan mewujudkan negara berdaulat. [8 markah]","(c) Cadangkan langkah mempertahankan kedaulatan negara. [8 markah]"],
+ pts:[["Pemerintahan",["pemerintah"]],["Sempadan",["sempadan"]],["Perundangan / undang-undang",["perundangan","undang-undang"]],["Rakyat",["rakyat"]],["Keberkesanan pentadbiran",["pentadbiran"]],["Kemakmuran ekonomi / kesejahteraan sosial",["ekonomi","kesejahteraan","makmur"]],["Hubungan luar negara",["hubungan luar","antarabangsa","diplomatik"]],["Langkah: perpaduan / patriotisme / pertahanan",["perpadu","patriotisme","patriotik","pertahanan","tentera"]]]},
+{b:"T5B4",q:"Malaysia mengamalkan sistem persekutuan.",parts:["(a) Jelaskan pembahagian kuasa Kerajaan Persekutuan dan Negeri. [8 markah]","(b) Huraikan kerjasama Kerajaan Persekutuan dan Negeri. [6 markah]","(c) Mengapakah kerjasama ini penting kepada rakyat? [6 markah]"],
+ pts:[["Senarai Persekutuan (pertahanan, hubungan luar, kewangan)",["senarai persekutuan","pertahanan","hubungan luar"]],["Senarai Negeri (tanah, agama Islam)",["senarai negeri","tanah","agama islam"]],["Senarai Bersama",["senarai bersama"]],["Kerajaan tempatan",["kerajaan tempatan","pihak berkuasa tempatan","majlis perbandaran"]],["Pembangunan wilayah / koridor",["wilayah","koridor"]],["Perumahan rakyat",["perumahan","rumah"]],["Pemuliharaan (Taman Negara)",["taman negara","taman laut","pemuliharaan"]],["KBAT: kesejahteraan / pembangunan seimbang",["sejahtera","seimbang","kesejahteraan"]]]},
+{b:"T5B7",q:"Bahasa dan budaya menjadi asas identiti nasional.",parts:["(a) Nyatakan prinsip Dasar Kebudayaan Kebangsaan. [6 markah]","(b) Huraikan langkah memartabatkan bahasa Melayu. [8 markah]","(c) Bagaimanakah anda boleh mengukuhkan identiti nasional? [6 markah]"],
+ pts:[["Berteraskan kebudayaan rakyat asal rantau ini",["rakyat asal","rantau ini","asal rantau"]],["Unsur budaya lain yang sesuai",["unsur kebudayaan lain","sesuai dan wajar","budaya lain"]],["Islam unsur penting",["islam"]],["Akta Bahasa Kebangsaan 1967",["akta bahasa","1967"]],["Bahasa rasmi pentadbiran",["bahasa rasmi","pentadbiran"]],["Bahasa pengantar pendidikan / UKM",["pengantar","ukm","universiti kebangsaan"]],["Dewan Bahasa dan Pustaka",["dewan bahasa","dbp"]],["KBAT: guna bahasa Melayu / hargai budaya",["menggunakan bahasa","hargai","menghargai","mengamalkan"]]]},
+{b:"T5B9",q:"Dasar luar Malaysia bertujuan menjaga kepentingan negara.",parts:["(a) Nyatakan matlamat dasar luar Malaysia. [4 markah]","(b) Huraikan peranan Malaysia dalam ASEAN. [10 markah]","(c) Mengapakah hubungan baik dengan negara lain penting? [6 markah]"],
+ pts:[["Menjaga kedaulatan / kepentingan negara",["kedaulatan","kepentingan negara"]],["Keamanan / keselamatan",["keamanan","keselamatan"]],["ZOPFAN",["zopfan","berkecuali"]],["Penyelesaian konflik serantau",["konflik","serantau"]],["Kerjasama ekonomi",["ekonomi","perdagangan"]],["Kerjasama sosial / budaya",["sosial","budaya","pendidikan"]],["Pengasas ASEAN (Deklarasi Bangkok 1967)",["bangkok","1967","pengasas"]],["KBAT: pelaburan / keamanan serantau",["pelabur","aman","stabil"]]]}
+);
+
 /* ================= STATE ================= */
 const KEY="jejak.v1";
 let S={box:{},quiz:{}};
@@ -665,7 +835,7 @@ const tag=id=>`<span class="tag ${babOf(id).f.toLowerCase()}">${babLabel(id)}</s
 $("nEv").textContent=EV.length;$("nCard").textContent=CARDS.length;$("nQ").textContent=QS.length;$("nE").textContent=ES.length;
 
 /* ================= HERO RAIL ================= */
-const railPick=[0,3,6,9,11,15,23,26,29];
+const railPick=["Kesultanan Melayu Melaka diasaskan","Revolusi Perancis","Kesatuan Melayu Singapura ditubuhkan","Jepun mendarat di Kota Bharu","Malayan Union diisytiharkan","Darurat diisytiharkan","Kemerdekaan Persekutuan Tanah Melayu","Malaysia diisytiharkan","Peristiwa 13 Mei"].map(t=>EV.findIndex(e=>e.t===t));
 $("rail").innerHTML=railPick.map((i,k)=>{const e=EV[i];return `<button class="yr" style="left:${(5+k*90/(railPick.length-1)).toFixed(1)}%" data-i="${i}"><em>${esc(e.y.replace(/^.* (\d{4})$/,"$1"))}</em><i></i><small>${esc(e.t.split(" ").slice(0,3).join(" "))}</small></button>`}).join("");
 $("rail").addEventListener("click",e=>{const b=e.target.closest(".yr");if(!b)return;tlFilter="all";drawTL();pickEv(+b.dataset.i);$("masa").scrollIntoView({behavior:"smooth"})});
 
@@ -708,6 +878,8 @@ function drawCh(hl){
  <div class="pgrid">
  <div class="pbox"><h4>Subtopik (DSKP)</h4><ul class="sub">${o.sub.map(s=>`<li>${mk(s)}</li>`).join("")}</ul></div>
  <div class="pbox"><h4>Fakta mesti ingat</h4><ul>${o.fakta.map(s=>`<li>${mk(s)}</li>`).join("")}</ul></div>
+ ${X[o.id]&&X[o.id].i.length?`<div class="pbox"><h4>Istilah penting</h4>${X[o.id].i.map(([a,b])=>`<div class="mini"><b>${mk(a)}</b><span>${mk(b)}</span></div>`).join("")}</div>`:""}
+ ${X[o.id]&&X[o.id].t.length?`<div class="pbox"><h4>Tokoh</h4>${X[o.id].t.map(([a,b])=>`<div class="mini"><b>${mk(a)}</b><span>${mk(b)}</span></div>`).join("")}</div>`:""}
  ${evs.length?`<div class="pbox"><h4>Peristiwa dalam bab ini</h4>${evs.map(e=>`<div class="mini"><b>${esc(e.y)}</b><span>${mk(e.t)}</span></div>`).join("")}</div>`:""}
  <div class="pbox"><h4>Soal diri: ${cs.length} kad, ${qn} soalan kuiz</h4>${cs.slice(0,3).map(c=>`<div class="mini"><span>${mk(c[1])}</span></div>`).join("")}
  <div class="flt" style="margin:14px 0 0"><button class="btn pri" data-go="kad" data-b="${o.id}">Buka kad bab ini</button><button class="btn" data-go="kuiz" data-b="${o.id}">Kuiz bab ini</button></div></div>
@@ -729,6 +901,7 @@ drawCh();if(location.hash)setTimeout(fromHash,0);
 const IDX=[];
 BAB.forEach(b=>{IDX.push({b:b.id,k:"Bab",t:b.t});b.sub.forEach(s=>IDX.push({b:b.id,k:"Subtopik",t:s}));b.fakta.forEach(s=>IDX.push({b:b.id,k:"Fakta",t:s}))});
 EV.forEach(e=>IDX.push({b:e.b,k:"Peristiwa "+e.y,t:e.t+". "+e.d}));
+Object.entries(X).forEach(([b,x])=>{x.i.forEach(([a,d])=>IDX.push({b,k:"Istilah",t:a+": "+d}));x.t.forEach(([a,d])=>IDX.push({b,k:"Tokoh",t:a+": "+d}))});
 CARDS.forEach(c=>IDX.push({b:c[0],k:"Kad fakta",t:c[1]+" "+c[2]}));
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 let lastQ="";
