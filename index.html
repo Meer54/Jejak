@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jejak — SPM Sejarah</title>
+<meta name="claude:search" content="Jejak is an all-in-one revision site for SPM Sejarah (Malaysian secondary school history), Form 4 and Form 5 KSSM. Students explore a clickable timeline, read chapter summaries, drill flashcards, take Kertas 1-style quizzes and practise Kertas 2 essays with a point checker. Bold yellow, black and red poster look, written in Bahasa Melayu.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#151312,#f3efe6);--mute:light-dark(#5d5750,#b3aca1);--line:light-dark(#e6e0d6,#2f2b27);--card:light-dark(#f7f4ee,#1c1a18);--sun:#e9c46a;--sunink:#151312;--red:light-dark(#b85a63,#e08a92);--ok:light-dark(#4f8f6a,#7cc49b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(30px,5vw,46px);font-weight:900}h3{font-size:20px;font-weight:700}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.lede{color:var(--mute);max-width:68ch;margin:0 0 24px}
+button,select,textarea{font:inherit;color:inherit}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:transparent;font-weight:700;cursor:pointer}
+.btn.on,.btn.pri{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,select:focus-visible,textarea:focus-visible,.ev:focus-visible,.ch:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+select{max-width:100%;min-height:44px;font-size:16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:0 12px}
+.scroll{overflow-x:auto}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.tag.t4{background:var(--sun);color:var(--sunink);border-color:var(--sun)}.tag.t5{background:var(--red);color:#fff;border-color:var(--red)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+</head>
+<body>
+
+<style>
+nav.top{position:sticky;top:0;z-index:20;background:var(--sun);color:var(--sunink);border-bottom:2px solid var(--sunink)}
+nav.top .wrap{display:flex;gap:6px;align-items:center;min-height:56px;overflow-x:auto}
+nav.top b{flex:none;font-family:Archivo;font-weight:900;font-size:22px;margin-right:12px}
+nav.top a{flex:none;color:inherit;text-decoration:none;font-weight:700;font-size:15px;padding:8px 12px;border-radius:999px}
+nav.top a:hover{background:rgba(0,0,0,.08)}
+</style>
+<nav class="top"><div class="wrap"><b>Jejak</b>
+<a href="#masa">Garis masa</a><a href="#bab">Bab</a><a href="#kad">Kad fakta</a><a href="#kuiz">Kuiz</a><a href="#esei">Bengkel esei</a><a href="#peta">Prestasi</a><a href="#format">Format SPM</a></div></nav>
+
+<style>
+.hero{background:var(--sun);color:var(--sunink);padding:40px 0 0;border:0}
+.hero h1{font-size:clamp(40px,7.5vw,84px);font-weight:900;max-width:14ch}
+.hero p{font-size:18px;max-width:58ch;margin:0 0 20px}
+.hstats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 28px;font-weight:700}
+.hstats span b{font-family:Archivo;font-size:30px;display:block;line-height:1}
+.track{position:relative;background:var(--sunink);color:#e9c46a;padding:34px 0 26px}
+.track .rail{position:relative;height:4px;background:#e9c46a;margin:40px 0 84px}
+.yr{position:absolute;top:-30px;transform:translateX(-50%);background:none;border:0;color:#fff;cursor:pointer;text-align:center;padding:0;min-width:44px}
+.yr i{display:block;width:16px;height:16px;border-radius:50%;background:var(--red);border:3px solid #e9c46a;margin:23px auto 6px}
+.yr em{color:#fff;font-style:normal;font-family:Archivo;font-weight:900;font-size:15px;display:block}
+.yr small{display:block;width:84px;margin-left:-20px;font-size:12px;line-height:1.25;color:#e9c46a}
+.yr:hover i,.yr:focus-visible i{transform:scale(1.4)}
+.track .cap{font-size:13px;color:#d9d2c4;margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.srch{position:relative;max-width:720px;margin:0 0 14px}
+.srch input{width:100%;height:60px;font:600 18px "Plus Jakarta Sans",sans-serif;padding:0 20px 0 52px;border-radius:999px;border:3px solid var(--sunink);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' fill='none' stroke='%23151312' stroke-width='2.6'%3E%3Ccircle cx='9.5' cy='9.5' r='7'/%3E%3Cpath d='m15 15 5.5 5.5'/%3E%3C/svg%3E") no-repeat 20px center;color:#151312}
+.srch input:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.hasil{position:absolute;z-index:30;left:0;right:0;top:66px;background:#fff;color:#151312;border:3px solid #151312;border-radius:20px;max-height:min(440px,60vh);overflow:auto;box-shadow:0 14px 40px rgba(0,0,0,.25)}
+.hasil button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #eee5d3;padding:12px 18px;cursor:pointer;font-size:15px;color:inherit}
+.hasil button:hover,.hasil button:focus-visible{background:#fff4cc;outline:none}
+.hasil small{display:block;font-weight:700;font-size:12px;color:#c8102e}
+.hasil mark{background:#e9c46a;color:inherit;border-radius:3px;padding:0 2px}
+.hasil p{margin:0;padding:16px 18px;font-size:15px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:0 0 22px}
+.quick button{flex:none;min-height:40px;border-radius:999px;border:2px solid var(--sunink);background:transparent;color:var(--sunink);font-weight:700;font-size:14px;padding:0 14px;cursor:pointer}
+.quick button:hover{background:var(--sunink);color:var(--sun)}
+@media(max-width:700px){.yr small{display:none}}
+</style>
+<header class="hero" id="atas">
+<div class="wrap hgrid">
+<div>
+<span class="kick">SPM Sejarah · KSSM Tingkatan 4 &amp; 5</span>
+<h1>Sejarah SPM, <span>dalam satu tempat.</span></h1>
+<p>Garis masa, nota setiap bab, kad fakta, kuiz Kertas 1 dan latihan esei Kertas 2.</p>
+<div class="srch"><label for="cari" class="sr">Cari nota</label><input id="cari" type="search" autocomplete="off" placeholder="Cari nota: Malayan Union, Briggs, 1957…"><div id="hasil" class="hasil" hidden></div></div>
+<div class="quick" id="quick"></div>
+<div class="hstats"><span><b>20</b>bab</span><span><b id="nEv"></b>peristiwa</span><span><b id="nCard"></b>kad fakta</span><span><b id="nQ"></b>soalan kuiz</span><span><b id="nE"></b>soalan esei</span></div>
+</div>
+<svg class="scene" viewBox="0 0 560 360" role="img" aria-label="Ilustrasi sejarah: kapal jong Melaka, Bangunan Sultan Abdul Samad, Stadium Merdeka dan Menara Berkembar">
+<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9c46a" stop-opacity=".0"/><stop offset="1" stop-color="#e9c46a" stop-opacity=".22"/></linearGradient></defs>
+
+<circle cx="300" cy="120" r="70" fill="#f3cf6e" opacity=".95"/>
+<circle cx="300" cy="120" r="88" fill="none" stroke="#e9c46a" stroke-opacity=".35" stroke-width="2"/>
+<g fill="#c98892">
+<path d="M455 330V96l8-22 8 22v234z"/><path d="M490 330V96l8-22 8 22v234z"/>
+<rect x="459" y="60" width="2" height="16"/><rect x="494" y="60" width="2" height="16"/>
+<rect x="471" y="170" width="19" height="6"/>
+</g>
+<g fill="#e9c46a" opacity=".55"><rect x="460" y="110" width="6" height="2"/><rect x="460" y="130" width="6" height="2"/><rect x="460" y="150" width="6" height="2"/><rect x="495" y="120" width="6" height="2"/><rect x="495" y="140" width="6" height="2"/><rect x="495" y="200" width="6" height="2"/><rect x="460" y="220" width="6" height="2"/></g>
+<g fill="#d9a0a9">
+<path d="M190 330v-80h150v80z"/>
+<path d="M252 250v-62h26v62z"/><path d="M249 190q16-34 32 0z"/><rect x="264" y="146" width="2" height="12"/>
+<path d="M196 252q12-24 24 0z"/><path d="M310 252q12-24 24 0z"/>
+</g>
+<g fill="#e9c46a" opacity=".75"><path d="M202 330v-24q6-10 12 0v24z"/><path d="M226 330v-24q6-10 12 0v24z"/><path d="M292 330v-24q6-10 12 0v24z"/><path d="M316 330v-24q6-10 12 0v24z"/><circle cx="265" cy="214" r="7"/><path d="M257 330v-30q8-12 16 0v30z"/></g>
+<g fill="#b99ccb"><path d="M330 330q60-46 130 0z"/><rect x="338" y="268" width="3" height="50"/><rect x="448" y="268" width="3" height="50"/><rect x="333" y="262" width="13" height="8"/><rect x="443" y="262" width="13" height="8"/></g>
+<g fill="#e9c46a"><rect x="335" y="264" width="9" height="3"/><rect x="445" y="264" width="9" height="3"/></g>
+<path d="M0 316q35-10 70 0t70 0 70 0 70 0 70 0 70 0 70 0 70 0v44H0z" fill="#a9cce0"/>
+<path d="M0 330q35-10 70 0t70 0 70 0 70 0 70 0 70 0 70 0 70 0" fill="none" stroke="#e9c46a" stroke-opacity=".5" stroke-width="2"/>
+<g transform="translate(40 228)">
+<path d="M0 74h150l-18 22H22z" fill="#c98892"/>
+<rect x="52" y="0" width="3" height="76" fill="#c98892"/><rect x="104" y="18" width="3" height="58" fill="#c98892"/>
+<path d="M26 8h56l-6 58H30z" fill="#e9c46a"/><path d="M84 26h42l-5 42H88z" fill="#e9c46a" opacity=".8"/>
+<g stroke="#c98f98" stroke-width="1.6"><path d="M28 20h52M29 32h50M30 44h48M30 56h47M86 38h38M87 50h36"/></g>
+</g>
+<path d="M0 344q35-8 70 0t70 0 70 0 70 0 70 0 70 0 70 0 70 0" fill="none" stroke="#e9c46a" stroke-opacity=".3" stroke-width="2"/>
+</svg>
+</div>
+<div class="track"><div class="wrap scroll"><div style="min-width:760px"><div class="rail" id="rail"></div></div>
+<p class="cap">Tekan satu titik untuk melompat ke peristiwa itu dalam garis masa.</p></div></div>
+</header>
+
+<style>
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.tl{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px}
+.ev{flex:none;width:230px;scroll-snap-align:start;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;cursor:pointer}
+.ev.sel{border-color:var(--ink);background:var(--bg)}
+.ev .d{font-family:Archivo;font-weight:900;font-size:24px;display:block}
+.ev .t{font-weight:700;display:block;margin:4px 0 8px;line-height:1.3}
+.det{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:18px;padding:22px;border-radius:20px;background:var(--ink);color:var(--bg)}
+.det h3{font-size:26px}.det h4{margin:0 0 6px;color:var(--sun);font-size:14px}
+.det ul{margin:0;padding-left:18px}
+.tlnav{display:flex;gap:8px;margin-top:8px}
+@media(max-width:800px){.det{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="masa" class="band"><div class="wrap">
+<h2>Garis masa hidup</h2>
+<p class="lede">Setiap peristiwa ada sebab dan kesannya. Pilih satu kad untuk melihat bagaimana ia bersambung dengan peristiwa lain dan dalam bab mana ia diuji.</p>
+<div class="flt" id="tlF"><button class="btn on" data-f="all">Semua</button><button class="btn" data-f="T4">Tingkatan 4</button><button class="btn" data-f="T5">Tingkatan 5</button></div>
+<div class="tl" id="tl"></div>
+<div class="tlnav"><button class="btn" id="tlPrev" aria-label="Peristiwa sebelum">← Sebelum</button><button class="btn" id="tlNext" aria-label="Peristiwa seterusnya">Seterusnya →</button></div>
+<div class="det" id="det" aria-live="polite"></div>
+</div></section>
+
+<style>
+.notes{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:start}
+.side{position:sticky;top:72px;max-height:calc(100vh - 90px);overflow:auto;border-radius:20px;background:var(--card);padding:14px}
+.side h4{margin:12px 8px 6px;font-size:13px;color:var(--mute)}
+.ch{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-radius:12px;padding:8px 10px;cursor:pointer;font-size:15px;font-weight:600;min-height:44px}
+.ch .n{flex:none;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-family:Archivo;font-weight:900;background:var(--bg);border:2px solid var(--line)}
+.ch:hover{background:var(--bg)}
+.ch.on{background:var(--ink);color:var(--bg)}.ch.on .n{background:var(--sun);color:var(--sunink);border-color:var(--sun)}
+.ch.t5.on .n{background:var(--red);color:#fff;border-color:var(--red)}
+.page{min-height:520px}
+.phead{border-radius:24px;padding:28px;background:var(--sun);color:var(--sunink);margin-bottom:18px}
+.phead.t5{background:var(--red);color:#fff}
+.phead .k{font-weight:700;font-size:14px}
+.phead h3{font-size:clamp(28px,4vw,40px);font-weight:900;margin:4px 0 10px}
+.phead p{margin:0;max-width:62ch}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.pbox{border:2px solid var(--line);border-radius:20px;padding:20px}
+.pbox h4{font-family:Archivo;font-size:18px;margin:0 0 10px}
+.pbox ul,.pbox ol{margin:0;padding-left:20px}.pbox li{margin:0 0 8px}
+.sub li{list-style:none;margin-left:-20px;padding:8px 0;border-bottom:1px solid var(--line)}
+.mini{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}
+.mini b{flex:none;font-family:Archivo;min-width:92px}
+.pnav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.chips{display:none}
+@media(max-width:900px){.notes{grid-template-columns:minmax(0,1fr)}.side{display:none}.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:14px}.chips button{flex:none;min-height:44px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:700;padding:0 14px;cursor:pointer}.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.pgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="bab"><div class="wrap">
+<h2>Nota 20 bab</h2>
+<p class="lede">Pilih bab daripada senarai, atau gunakan carian di bahagian atas. Setiap bab ada subtopik DSKP, fakta yang mesti diingat, peristiwa penting dan sudut yang sering disoal.</p>
+<div class="chips" id="chips"></div>
+<div class="notes"><nav class="side" id="side" aria-label="Senarai bab"></nav><article class="page" id="page" aria-live="polite"></article></div>
+</div></section>
+
+<style>
+.deck{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+.fc{min-height:260px;border-radius:24px;background:var(--red);color:#fff;padding:28px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;border:0;text-align:left;width:100%}
+.fc.back{background:var(--ink);color:var(--bg)}
+.fc .q{font-family:Archivo;font-weight:700;font-size:clamp(22px,3vw,30px);line-height:1.2}
+.fc .a{font-size:19px;line-height:1.45}
+.fc small{opacity:.8}
+.grade{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.box{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 16px}
+.box div{background:var(--card);border-radius:12px;padding:10px;text-align:center;font-size:13px}
+.box b{display:block;font-family:Archivo;font-size:26px}
+@media(max-width:760px){.deck{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="kad" class="gold"><div class="wrap">
+<h2>Kad fakta</h2>
+<p class="lede">Tarikh, tokoh, perjanjian dan istilah. Kad yang anda lupa akan muncul semula lebih kerap. Kad yang anda ingat akan naik kotak dan jarang ditanya.</p>
+<div class="deck">
+<div>
+<button class="fc" id="fc" aria-live="polite"></button>
+<div class="grade" id="grade" hidden><button class="btn" id="gNo">Lupa</button><button class="btn pri" id="gYes">Ingat</button></div>
+</div>
+<div>
+<label for="fcBab"><b>Pilih bab</b></label><br>
+<select id="fcBab"></select>
+<div class="box" id="boxes"></div>
+<p style="font-size:14px;color:var(--mute)">Kotak 1 = baru atau lupa. Kotak 4 = sudah mantap. Tekan kad untuk lihat jawapan.</p>
+</div>
+</div>
+</div></section>
+
+<style>
+.qz{max-width:820px}
+.qhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.qcard{background:var(--card);border-radius:20px;padding:24px}
+.qcard .stem{font-weight:700;font-size:19px;margin:6px 0 16px;line-height:1.4}
+.opt{display:block;width:100%;text-align:left;min-height:48px;padding:10px 14px;margin:0 0 8px;border-radius:12px;border:2px solid var(--line);background:var(--bg);cursor:pointer}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opt.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--bg))}
+.why{margin-top:12px;padding:14px;border-radius:12px;background:var(--bg);border-left:4px solid var(--ink)}
+.prog{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 16px}.prog i{display:block;height:100%;background:var(--red)}
+</style>
+<section id="kuiz"><div class="wrap qz">
+<h2>Kuiz gaya Kertas 1</h2>
+<p class="lede">Sepuluh soalan aneka pilihan setiap pusingan. Selepas menjawab, baca kenapa jawapan itu betul. Markah disimpan mengikut bab dan dipaparkan dalam peta prestasi.</p>
+<div class="qhead"><div><label for="qBab"><b>Bab</b></label> <select id="qBab"></select></div><button class="btn pri" id="qStart">Mula pusingan baru</button></div>
+<div class="prog"><i id="qProg" style="width:0"></i></div>
+<div class="qcard" id="qc" aria-live="polite"></div>
+</div></section>
+
+<style>
+.ew{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start}
+textarea{width:100%;min-height:340px;font-size:16px;line-height:1.6;padding:16px;border-radius:16px;border:2px solid var(--line);background:var(--bg);resize:vertical}
+.qbox{background:var(--ink);color:var(--bg);border-radius:20px;padding:20px;margin-bottom:14px}
+.qbox ol{margin:8px 0 0;padding-left:20px}
+.res{background:var(--card);border-radius:20px;padding:20px}
+.pt{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.pt b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;color:#fff;background:var(--mute)}
+.pt.y b{background:var(--ok)}
+.meter{font-family:Archivo;font-weight:900;font-size:44px;line-height:1}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:26px}
+.tips div{border:2px solid var(--line);border-radius:16px;padding:16px;font-size:15px}
+.tips h3{font-size:17px}
+@media(max-width:860px){.ew{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="esei" class="band"><div class="wrap">
+<h2>Bengkel esei Kertas 2</h2>
+<p class="lede">Pilih soalan, tulis jawapan dalam ayat lengkap, kemudian tekan Semak. Penyemak mencari isi utama skema dalam jawapan anda. Ia jurulatih, bukan pemeriksa sebenar: semakan guru tetap perlu untuk huraian dan bahasa.</p>
+<div class="ew">
+<div>
+<label for="esq"><b>Soalan</b></label><br><select id="esq" style="width:100%;margin-bottom:12px"></select>
+<div class="qbox" id="eqText"></div>
+<label for="draf" class="tag" style="margin-bottom:8px">Jawapan anda</label>
+<textarea id="draf" placeholder="Contoh: Faktor pertama ialah pendidikan. Pendidikan aliran Inggeris melahirkan golongan intelektual yang ... Contohnya, ..."></textarea>
+<div class="flt" style="margin-top:10px"><button class="btn pri" id="eCheck">Semak jawapan</button><button class="btn" id="eModel">Tunjuk isi skema</button><span id="wc" style="align-self:center;color:var(--mute);font-size:14px"></span></div>
+</div>
+<div class="res" id="eRes"><h3>Keputusan semakan</h3><p style="color:var(--mute)">Tulis jawapan dan tekan Semak. Isi yang dikesan akan bertukar hijau.</p></div>
+</div>
+<div class="tips">
+<div><h3>Struktur setiap isi</h3>F (fakta) → H (huraian) → C (contoh). Satu isi, satu perenggan. Jangan tulis dalam bentuk poin atau jadual.</div>
+<div><h3>Teknik PES untuk KBAT</h3>Bina isi dari sudut Politik, Ekonomi dan Sosial. Ini cara cepat mendapat isi yang munasabah apabila soalan tidak ada dalam buku teks.</div>
+<div><h3>Teknik KEMPUNAN</h3>Untuk soalan "langkah", "cadangan" atau "bagaimanakah": Kempen, Media, Pendidikan, Undang-undang dan seterusnya.</div>
+<div><h3>Kaitkan dengan fakta</h3>Pemeriksa SPM 2024 menegur calon yang menjawab KBAT dengan akal biasa tanpa fakta sejarah. Setiap pendapat perlu disokong peristiwa sebenar.</div>
+</div>
+</div></section>
+
+<style>
+.heat{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.cell{border-radius:14px;padding:14px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;border:2px solid var(--line)}
+.cell b{font-family:Archivo;font-size:28px;line-height:1}
+.cell span{font-size:14px;font-weight:600}
+.lv0{background:var(--card)}.lv1{background:var(--red);color:#fff;border-color:var(--red)}.lv2{background:var(--sun);color:var(--sunink);border-color:var(--sun)}.lv3{background:var(--ok);color:#fff;border-color:var(--ok)}
+.next{margin-top:18px;padding:18px 20px;border-radius:18px;background:var(--ink);color:var(--bg);font-size:17px}
+</style>
+<section id="peta"><div class="wrap">
+<h2>Peta kelemahan</h2>
+<p class="lede">Warna setiap bab mengikut ketepatan kuiz anda: merah di bawah 50%, kuning 50 hingga 79%, hijau 80% ke atas. Kelabu bermaksud belum dicuba. Data ini disimpan dalam pelayar ini sahaja.</p>
+<div class="heat" id="heat"></div>
+<div class="next" id="nextUp"></div>
+<div class="flt" style="margin-top:14px"><button class="btn" id="reset">Padam semua rekod</button></div>
+</div></section>
+
+<style>
+.fmt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.paper{border-radius:20px;padding:22px;background:var(--card)}
+.paper h3{font-size:24px}
+.bar{display:flex;height:46px;border-radius:12px;overflow:hidden;margin:12px 0;font-weight:700;font-size:14px}
+.bar div{display:flex;align-items:center;padding:0 12px;white-space:nowrap}
+.paper dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}.paper dt{font-weight:700}.paper dd{margin:0}
+.dist{margin-top:22px;border-radius:20px;padding:22px;border:2px solid var(--ink)}
+.drow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.drow .b{display:flex;height:30px;border-radius:8px;overflow:hidden}
+.drow .b i{display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px}
+.y24 li{margin-bottom:6px}
+@media(max-width:760px){.fmt{grid-template-columns:minmax(0,1fr)}.drow{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="format" class="gold"><div class="wrap">
+<h2>Format SPM Sejarah (1249)</h2>
+<p class="lede">Format yang digunakan sejak SPM 2021. Kedua-dua kertas menguji Tingkatan 4 dan Tingkatan 5.</p>
+<div class="fmt">
+<div class="paper"><h3>Kertas 1 · 1249/1</h3>
+<div class="bar"><div style="flex:1;background:var(--sun);color:var(--sunink)">40 soalan objektif · 40 markah</div></div>
+<dl><dt>Masa</dt><dd>1 jam</dd><dt>Jenis</dt><dd>Aneka pilihan, jawab semua</dd><dt>Konstruk</dt><dd>Mengingat dan memahami</dd><dt>Kadar</dt><dd>Kira-kira 1.5 minit satu soalan</dd></dl></div>
+<div class="paper"><h3>Kertas 2 · 1249/2</h3>
+<div class="bar"><div style="flex:40;background:var(--ink);color:var(--bg)">Bah. A · 40m</div><div style="flex:60;background:var(--red);color:#fff">Bah. B · 60m</div></div>
+<dl><dt>Masa</dt><dd>2 jam 30 minit</dd><dt>Bahagian A</dt><dd>4 soalan struktur, jawab semua, 10 markah setiap satu</dd><dt>Bahagian B</dt><dd>5 soalan esei, jawab 3 sahaja, 20 markah setiap satu</dd><dt>Konstruk</dt><dd>Mengingat hingga mencipta (termasuk KBAT)</dd></dl></div>
+</div>
+<div class="dist"><h3>Taburan soalan Kertas 2 mengikut tingkatan</h3>
+<div class="drow"><span>Bahagian A (biasa)</span><div class="b"><i style="flex:2;background:var(--sun);color:var(--sunink)">2 × T4</i><i style="flex:2;background:var(--red);color:#fff">2 × T5</i></div></div>
+<div class="drow"><span>Bahagian B (biasa)</span><div class="b"><i style="flex:2;background:var(--sun);color:var(--sunink)">2 × T4</i><i style="flex:3;background:var(--red);color:#fff">3 × T5</i></div></div>
+<div class="drow"><span>Bahagian B (SPM 2026)</span><div class="b"><i style="flex:3;background:var(--sun);color:var(--sunink)">3 × T4</i><i style="flex:2;background:var(--red);color:#fff">2 × T5</i></div></div>
+<p style="font-size:15px;color:var(--mute);margin:12px 0 0">SPM 2026 berbeza daripada kebiasaan tetapi masih dalam format, kerana Bahagian B boleh mengandungi dua atau tiga soalan Tingkatan 4. Pengajarannya: jangan buang mana-mana bab. Sumber: Berita Harian, Disember 2026.</p></div>
+<div class="dist"><h3>Topik Kertas 2 SPM 2024 (sebenar)</h3>
+<ul class="y24">
+<li><b>S1</b> Faktor kebangkitan nasionalisme awal abad ke-20, kepentingan cinta akan negara</li>
+<li><b>S2</b> Sebab penyerahan Sabah kepada British, reaksi penduduk, tuntutan Sulu</li>
+<li><b>S3</b> Kuasa Kerajaan Persekutuan, sebab pembahagian kuasa, peranan kerajaan tempatan</li>
+<li><b>S4</b> Ancaman komunis di Semenanjung, langkah kerajaan, kepentingan keharmonian kaum</li>
+<li><b>S5</b> Sebab Perang Dunia Kedua di Eropah, kerjasama Pihak Berikat menamatkannya</li>
+<li><b>S6</b> Ordinan Pelajaran 1952, Laporan Woodhead 1955 di Sarawak dan Sabah</li>
+<li><b>S7</b> Ciri tradisional dan moden Perlembagaan Persekutuan</li>
+<li><b>S8</b> Prinsip Dasar Kebudayaan Kebangsaan, langkah memartabatkan bahasa Melayu</li>
+<li><b>S9</b> Matlamat dan faktor dasar luar Malaysia, kepentingan hubungan baik</li>
+</ul>
+<p style="font-size:15px;color:var(--mute);margin:8px 0 0">Daripada Kupasan Mutu Jawapan SPM 2024. Pemeriksa mencatat calon lemah kerana fakta kurang tepat, huraian terhad dan jawapan KBAT tanpa fakta sejarah.</p></div>
+</div></section>
+
+<style>
+footer{background:var(--ink);color:var(--bg);padding:36px 0;font-size:14px}
+footer b{font-family:Archivo;font-size:22px}
+</style>
+<footer><div class="wrap"><b>Jejak</b><p style="max-width:72ch">Kandungan disusun berdasarkan DSKP Sejarah KSSM Tingkatan 4 dan 5 serta format peperiksaan Lembaga Peperiksaan. Soalan kuiz, soalan esei dan skema di sini ialah bahan latihan asal, bukan soalan atau skema rasmi. Semak sentiasa dengan buku teks dan guru anda.</p></div></footer>
+
+
+<style>
+:root,:root[data-theme=dark]{color-scheme:light;--bg:#fffaf6;--ink:#3d3437;--mute:#7a6a6d;--line:#eee2dc;--card:#faf2ec;
+--blush:#f5d3d6;--blush2:#e3a4ad;--rose:#b05a68;--plum:#583240;--sage:#d5e8da;--sage2:#4b7a5c;--butter:#f9e7b8;--honey:#e2b55a;--lav:#e3d9f0;--lav2:#7a5fa0;--sun:#f4d77f;--red:#c06572;--ok:#4f9469;--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%23c47a86' stroke-opacity='.2' stroke-width='1.3'%3E%3Cpath d='M28 3 53 28 28 53 3 28Z'/%3E%3Cpath d='M28 15 41 28 28 41 15 28Z'/%3E%3C/g%3E%3Cg fill='%23c47a86' fill-opacity='.22'%3E%3Ccircle cx='28' cy='28' r='2.6'/%3E%3C/g%3E%3C/svg%3E");--reb:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='22'%3E%3Cpath d='M0 22 18 0 36 22Z' fill='%23e2b55a'/%3E%3Cpath d='M9 22 18 10 27 22Z' fill='%23f0bcc4'/%3E%3C/svg%3E")}
+body{background:var(--bg);color:var(--ink)}
+nav.top{background:#fffaf6;color:var(--plum);border-bottom:1px solid var(--line);box-shadow:0 2px 12px rgba(94,62,71,.06)}
+nav.top a{color:var(--plum)}nav.top a:hover{background:var(--blush);color:var(--plum)}
+nav.top b{color:var(--rose);display:flex;align-items:center;gap:8px}
+nav.top b::before{content:"";width:13px;height:13px;background:var(--honey);transform:rotate(45deg);border-radius:2px}
+.hero{background:var(--pat),linear-gradient(160deg,#f8d8d6,#fbead0 60%,#e6daf3);color:var(--ink);padding-top:48px}
+.hero h1{color:var(--plum);font-size:clamp(44px,8vw,92px);letter-spacing:-.02em}
+.hero h1 span{color:var(--rose)}
+.hero p{color:var(--mute)}
+.kick{display:inline-flex;font-weight:700;font-size:14px;color:var(--rose);background:#fff;border:1px solid var(--blush2);border-radius:999px;padding:6px 14px;margin-bottom:18px}
+.srch input{border:2px solid var(--blush2);color:var(--ink);box-shadow:0 8px 24px rgba(181,112,123,.14)}
+.srch input:focus-visible{outline:3px solid var(--honey)}
+.hasil{border:2px solid var(--blush2);color:var(--ink)}.hasil small{color:var(--rose)}.hasil mark{background:var(--sun)}.hasil button:hover,.hasil button:focus-visible{background:var(--blush)}
+.quick button{border:1.5px solid var(--blush2);background:rgba(255,255,255,.6);color:var(--plum)}.quick button:hover{background:var(--blush);color:var(--plum)}
+.hstats span{color:var(--mute)}.hstats span b{color:var(--rose);font-size:36px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:end}
+.scene{display:block;width:100%;height:auto;margin-top:-10px}
+@media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}.scene{max-height:240px}}
+.track{background:var(--lav);color:var(--plum);border-top:0}
+.track .rail{background:var(--lav2);opacity:.6}
+.yr em{color:var(--plum)}.yr small{color:var(--lav2)}
+.yr i{background:#fff;border-color:var(--lav2)}
+.track .cap{color:var(--mute)}
+.track::after{content:"";position:absolute;left:0;right:0;bottom:-22px;height:22px;background:var(--reb) repeat-x;z-index:2}
+section{border-top:0;padding:76px 0}
+h2{position:relative;padding-top:22px;color:var(--plum)}
+h2::before{content:"";position:absolute;top:0;left:0;width:72px;height:12px;background:var(--reb) repeat-x;background-size:24px 12px}
+.btn{border:2px solid var(--plum);color:var(--plum)}.btn.on,.btn.pri{background:var(--plum);border-color:var(--plum);color:#fff}
+.btn:focus-visible,select:focus-visible,textarea:focus-visible,.ev:focus-visible,.ch:focus-visible{outline:3px solid var(--honey)}
+.band{background:var(--pat),var(--sage);color:var(--ink)}
+.band h2{color:#3f5e4a}.band .lede{color:#5c6b61}
+.band .btn{border-color:var(--sage2);color:#3f5e4a}.band .btn.on,.band .btn.pri{background:var(--sage2);border-color:var(--sage2);color:#fff}
+.gold{background:var(--pat),var(--butter);color:var(--ink)}
+.gold h2{color:#7a5a24}.gold .lede{color:#7a6a55}
+.gold .btn{border-color:var(--plum);color:var(--plum)}.gold .btn.pri{background:var(--rose);border-color:var(--rose);color:#fff}
+#masa .ev{background:#fff;border:2px solid #b7d3bf;color:var(--ink);transition:transform .2s}
+#masa .ev:hover{transform:translateY(-3px)}
+#masa .ev.sel{background:#fff;border-color:var(--sage2);box-shadow:0 8px 20px rgba(93,127,105,.2);transform:translateY(-4px)}
+#masa .ev .d{color:var(--sage2)}
+.det{background:#fff;color:var(--ink);box-shadow:0 8px 24px rgba(93,127,105,.12);border:1px solid #b7d3bf}.det h4{color:var(--sage2)}
+.phead{background:var(--pat),var(--butter);color:var(--ink)}.phead h3{color:#7a5a24}
+.phead.t5{background:var(--pat),var(--blush);color:var(--ink)}.phead.t5 h3{color:var(--rose)}
+.side{background:var(--card);border:1px solid var(--line)}
+.ch .n{background:#fff;border-color:var(--line)}
+.ch:hover{background:#fff}
+.ch.on{background:var(--blush);color:var(--plum)}.ch.on .n{background:var(--honey);border-color:var(--honey);color:var(--plum)}
+.ch.t5.on .n{background:var(--rose);border-color:var(--rose);color:#fff}
+.pbox{border:1px solid var(--line);background:#fff;box-shadow:0 4px 14px rgba(94,62,71,.05)}
+.pbox h4{color:var(--rose)}
+.chips button{background:#fff!important;border-color:var(--line)!important;color:var(--plum)}.chips button.on{background:var(--blush)!important;border-color:var(--blush2)!important}
+.tag{background:var(--card);border-color:var(--line);color:var(--plum)}
+.tag.t4{background:var(--sun);border-color:var(--sun);color:#6b4f1d}
+.tag.t5{background:var(--blush);border-color:var(--blush2);color:#8a4652}
+#kad select,#format select,select{border:2px solid var(--line);background:#fff;color:var(--ink)}
+.fc{background:var(--pat),var(--blush);color:var(--plum);box-shadow:0 10px 26px rgba(181,112,123,.18)}
+.fc .q{color:var(--plum)}
+.fc.back{background:#fff;color:var(--ink);box-shadow:0 10px 26px rgba(0,0,0,.08)}
+#kad .box div{background:#fff;color:var(--ink)}
+#kad p{color:var(--mute)!important}
+.qcard{background:var(--card);border:1px solid var(--line)}
+.opt{background:#fff;border-color:var(--line)}
+.opt.right{border-color:var(--ok);background:#dcefe2}.opt.wrong{border-color:var(--red);background:#f8dade}
+.why{background:#fff;border-left-color:var(--honey)}
+.prog{background:var(--line)}.prog i{background:var(--rose)}
+#esei .qbox{background:#fff;color:var(--ink);border:1px solid #b7d3bf}
+#esei textarea{background:#fff;color:var(--ink);border:2px solid #b7d3bf}
+#esei .tag{background:var(--sun);color:#6b4f1d;border-color:var(--sun)}
+#esei .res{background:#fff;color:var(--ink)}
+#esei .tips div{border:1px solid #b7d3bf;background:rgba(255,255,255,.6)}#esei .tips h3{color:#3f5e4a}
+#esei #wc{color:var(--mute)!important}
+#esei select{border-color:#b7d3bf}
+.pt b{background:#cfc3c5}.pt.y b{background:var(--ok)}
+.cell{border:1px solid var(--line)}
+.lv0{background:var(--card);color:var(--ink)}
+.lv1{background:var(--blush);border-color:var(--blush2);color:#7a3d48}
+.lv2{background:var(--sun);border-color:var(--honey);color:#6b4f1d}
+.lv3{background:#c3e2cc;border-color:#8fc1a0;color:#2f5a3e}
+.next{background:var(--lav);color:var(--plum)}
+#format .paper{background:#fff;color:var(--ink);border:1px solid #ecd498}
+#format .dist{border:1px solid #e2c47e;background:rgba(255,255,255,.6)}
+#format .lede,#format p{color:var(--mute)!important}
+#format .bar div[style*="--ink"]{background:var(--lav)!important;color:var(--plum)!important}
+#format .bar div[style*="--red"],#format .b i[style*="--red"]{background:var(--blush)!important;color:#7a3d48!important}
+#format .bar div[style*="--sun"],#format .b i[style*="--sun"]{background:var(--sun)!important;color:#6b4f1d!important}
+footer{background:var(--pat),var(--lav);color:var(--plum);border-top:22px solid transparent;border-image:var(--reb) 0 0 100% 0 / 22px 0 0 0 round}
+footer b{color:var(--rose)}
+</style>
+<script>
+{
+/* ================= DATA ================= */
+const BAB=[
+{id:"T4B1",f:"T4",n:1,t:"Warisan Negara Bangsa",
+ sub:["1.1 Latar belakang negara bangsa sebelum kedatangan Barat","1.2 Ciri-ciri negara bangsa Kesultanan Melayu Melaka","1.3 Keunggulan sistem pentadbiran dan undang-undang","1.4 Peranan pemerintah dan rakyat"],
+ fakta:["Kesultanan Melayu Melaka diasaskan oleh Parameswara sekitar tahun 1400.","Ciri negara bangsa Melaka: pemerintah, rakyat, kedaulatan, wilayah pengaruh, undang-undang dan alat kebesaran.","Sistem Pembesar Empat Lipatan: Bendahara, Penghulu Bendahari, Temenggung, Laksamana.","Hukum Kanun Melaka (undang-undang darat) dan Undang-Undang Laut Melaka (peranan nakhoda, pelayaran, cukai).","Konsep daulat dan derhaka mengikat hubungan raja dengan rakyat."],
+ hot:"Rajah Pembesar Empat Lipatan dan kandungan Hukum Kanun Melaka kerap muncul dalam soalan struktur."},
+{id:"T4B2",f:"T4",n:2,t:"Kebangkitan Nasionalisme",
+ sub:["2.1 Maksud nasionalisme","2.2 Perkembangan idea nasionalisme di Barat","2.3 Nasionalisme di Asia","2.4 Nasionalisme di Asia Tenggara","2.5 Kesedaran nasionalisme di negara kita","2.6 Faktor kemunculan gerakan nasionalisme","2.7 Perkembangan nasionalisme","2.8 Kesan nasionalisme"],
+ fakta:["Idea nasionalisme Barat: Revolusi Keagungan 1688, Revolusi Amerika 1776, Revolusi Perancis 1789.","Faktor gerakan nasionalisme: agama, penulisan kreatif, media cetak, sistem pendidikan, golongan intelektual, pengaruh luar dan serantau.","Golongan intelektual: berpendidikan agama, Inggeris dan Melayu.","Persatuan: Kesatuan Melayu Singapura (1926), Persaudaraan Sahabat Pena Malaya, Kesatuan Melayu Muda (1938).","Gerakan Islah dan Pan-Islamisme dari Timur Tengah mempengaruhi golongan agama."],
+ hot:"SPM 2024 S1 menguji faktor kebangkitan nasionalisme. Hafal faktor dan contoh tokoh atau akhbar bagi setiap faktor."},
+{id:"T4B3",f:"T4",n:3,t:"Konflik Dunia dan Pendudukan Jepun di Negara Kita",
+ sub:["3.1 Nasionalisme sebelum Perang Dunia","3.2 Perang Dunia Pertama","3.3 Perang Dunia Kedua di Eropah","3.4 Perang Dunia Kedua di Asia Pasifik","3.5 Sebab kedatangan Jepun","3.6 Dasar pendudukan Jepun","3.7 Penentangan terhadap Jepun","3.8 Nasionalisme semasa pendudukan","3.9 Negara kita selepas kekalahan Jepun"],
+ fakta:["Perang Dunia Pertama 1914 hingga 1918, ditamatkan oleh Persidangan Damai Paris dan Perjanjian Versailles.","Sebab Perang Dunia Kedua di Eropah: ideologi baharu, rasa tidak puas hati terhadap Perjanjian Versailles, kegagalan Liga Bangsa.","Jepun mendarat di Kota Bharu pada 8 Disember 1941. Singapura jatuh pada 15 Februari 1942.","Penentangan: Rejimen Askar Melayu, MPAJA, Force 136, Operasi Semut di Sarawak dan Pemberontakan Jesselton di Sabah.","Tokoh penentang individu: Sybil Kathigasu dan Gurchan Singh."],
+ hot:"SPM 2024 S5 menguji sebab Perang Dunia Kedua di Eropah dan kerjasama Pihak Berikat."},
+{id:"T4B4",f:"T4",n:4,t:"Era Peralihan Kuasa British di Negara Kita",
+ sub:["4.1 Pentadbiran Tentera British (BMA)","4.2 Malayan Union","4.3 Reaksi terhadap Malayan Union","4.4 Penyerahan Sarawak kepada Kerajaan British","4.5 Reaksi terhadap penyerahan Sarawak","4.6 Penyerahan Sabah kepada Kerajaan British","4.7 Reaksi terhadap penyerahan Sabah"],
+ fakta:["BMA mentadbir dari September 1945 hingga Malayan Union diisytiharkan pada 1 April 1946.","Harold MacMichael mendapatkan tandatangan Raja-raja Melayu untuk Malayan Union.","Kongres Melayu bermula 1 Mac 1946; UMNO ditubuhkan pada 11 Mei 1946 dengan Dato' Onn Jaafar sebagai presiden.","Sarawak diserahkan kepada British pada 1 Julai 1946; Sabah (Borneo Utara) pada 15 Julai 1946.","Rosli Dhobi membunuh Gabenor Duncan Stewart pada Disember 1949 sebagai protes penyerahan Sarawak."],
+ hot:"SPM 2024 S2 menguji sebab penyerahan Sabah dan reaksi penduduk. Bandingkan juga reaksi di Sarawak."},
+{id:"T4B5",f:"T4",n:5,t:"Persekutuan Tanah Melayu 1948",
+ sub:["5.1 Latar belakang","5.2 Faktor pembentukan","5.3 Ciri-ciri","5.4 Kesan"],
+ fakta:["PTM 1948 menggantikan Malayan Union pada 1 Februari 1948.","Jawatankuasa Kerja (wakil British, Raja-raja Melayu dan UMNO) merangka perlembagaan baharu.","PUTERA-AMCJA mencadangkan Perlembagaan Rakyat sebagai alternatif.","Ciri: Pesuruhjaya Tinggi British, kuasa Raja Melayu dikembalikan, syarat kewarganegaraan diperketat.","Kesan: kedudukan Raja Melayu dipulihkan dan kedudukan istimewa orang Melayu dijamin."],
+ hot:"Perbandingan Malayan Union dengan PTM 1948 (kewarganegaraan, kuasa Raja) ialah soalan klasik."},
+{id:"T4B6",f:"T4",n:6,t:"Ancaman Komunis dan Perisytiharan Darurat",
+ sub:["6.1 Pengaruh komunis","6.2 Ancaman komunis","6.3 Usaha membanteras ancaman komunis","6.4 Kesan Darurat"],
+ fakta:["Darurat diisytiharkan pada 16 Jun 1948 selepas pembunuhan pengurus ladang di Sungai Siput.","Rancangan Briggs (1950) memindahkan penduduk ke kampung baru untuk memutuskan bekalan kepada komunis.","Usaha lain: pendaftaran kebangsaan dan kad pengenalan, Home Guard, Senoi Praaq, Kawasan Putih dan Hitam, tawaran pengampunan.","Rundingan Baling pada 28 hingga 29 Disember 1955 antara Tunku Abdul Rahman dan Chin Peng gagal.","Darurat ditamatkan secara rasmi pada 31 Julai 1960."],
+ hot:"SPM 2024 S4 menguji langkah kerajaan menentang komunis. Hafal sekurang-kurangnya enam langkah dengan contoh."},
+{id:"T4B7",f:"T4",n:7,t:"Usaha ke Arah Kemerdekaan",
+ sub:["7.1 Idea negara merdeka","7.2 Jawatankuasa Hubungan Antara Kaum","7.3 Sistem Ahli","7.4 Sistem pendidikan kebangsaan","7.5 Penubuhan parti politik"],
+ fakta:["Jawatankuasa Hubungan Antara Kaum (CLC) ditubuhkan pada 1949 untuk merapatkan hubungan kaum.","Sistem Ahli (1951) melatih pemimpin tempatan mentadbir jabatan kerajaan.","Laporan Barnes 1951 dan Laporan Fenn-Wu 1951 membawa kepada Ordinan Pelajaran 1952.","Laporan Woodhead 1955 untuk pendidikan di Sarawak dan Sabah.","Laporan Jawatankuasa Pelajaran 1956 (Laporan Razak) menjadi asas sistem pendidikan kebangsaan."],
+ hot:"SPM 2024 S6 menguji Ordinan Pelajaran 1952 dan Laporan Woodhead."},
+{id:"T4B8",f:"T4",n:8,t:"Pilihan Raya",
+ sub:["8.1 Perkembangan pilihan raya","8.2 Proses pilihan raya umum pertama","8.3 Pembentukan Majlis Perundangan Persekutuan","8.4 Peranan kabinet pertama"],
+ fakta:["Pilihan raya Majlis Perbandaran Kuala Lumpur 1952 memulakan kerjasama UMNO dan MCA.","Pilihan raya umum Majlis Perundangan Persekutuan pertama diadakan pada 27 Julai 1955.","Parti Perikatan (UMNO, MCA, MIC) memenangi 51 daripada 52 kerusi.","Tunku Abdul Rahman menjadi Ketua Menteri dan memimpin kabinet pertama.","Kemenangan Perikatan membuktikan kerjasama kaum kepada British."],
+ hot:"Kepentingan pilihan raya 1955 sebagai langkah ke arah kemerdekaan sering diuji dalam soalan KBAT."},
+{id:"T4B9",f:"T4",n:9,t:"Perlembagaan Persekutuan Tanah Melayu 1957",
+ sub:["9.1 Rundingan kemerdekaan","9.2 Peranan Suruhanjaya Reid","9.3 Langkah penggubalan perlembagaan","9.4 Perjanjian Persekutuan 1957"],
+ fakta:["Rombongan Raja-raja Melayu dan Parti Perikatan berunding di London pada awal 1956.","Suruhanjaya Reid dipengerusikan oleh Lord Reid dan menerima ratusan memorandum.","Isi Perlembagaan 1957: raja berperlembagaan, demokrasi berparlimen, kewarganegaraan, kedudukan istimewa Melayu, Islam agama Persekutuan, bahasa Melayu bahasa kebangsaan.","Kontrak sosial: persetujuan antara kaum tentang kewarganegaraan dan kedudukan istimewa."],
+ hot:"Terma rujukan Suruhanjaya Reid dan intipati perlembagaan wajib dihafal."},
+{id:"T4B10",f:"T4",n:10,t:"Pemasyhuran Kemerdekaan",
+ sub:["10.1 Maksud kemerdekaan","10.2 Persiapan pemasyhuran","10.3 Detik pemasyhuran","10.4 Kesan kemerdekaan","10.5 Prinsip kedaulatan Persekutuan Tanah Melayu"],
+ fakta:["Kemerdekaan dimasyhurkan oleh Tunku Abdul Rahman di Stadium Merdeka pada 31 Ogos 1957.","Bendera Union Jack diturunkan dan bendera Persekutuan dinaikkan pada tengah malam 30 Ogos 1957.","Jawatankuasa persiapan fizikal dan jawatankuasa perayaan menyediakan sambutan.","Kesan: kuasa politik, ekonomi dan sosial di tangan rakyat tempatan."],
+ hot:"Maksud merdeka menurut tokoh dan kesan kemerdekaan sesuai untuk soalan struktur."},
+{id:"T5B1",f:"T5",n:1,t:"Kedaulatan Negara",
+ sub:["1.1 Konsep kedaulatan","1.2 Ciri negara yang berdaulat","1.3 Kepentingan mewujudkan negara berdaulat","1.4 Langkah mempertahankan kedaulatan"],
+ fakta:["Takrif kedaulatan dari bahasa Yunani, Inggeris, Arab dan Melayu.","Pandangan tokoh: Aristotle, Ibn Khaldun, Jean Bodin, Tunku Abdul Rahman, Tun Mohamed Salleh Abas.","Jenis kedaulatan: tradisional, moden, undang-undang, antarabangsa.","Ciri negara berdaulat: pemerintahan, sempadan, perundangan, rakyat.","Langkah mempertahankan: kestabilan politik dan ekonomi, perpaduan, patriotisme, pertahanan negara."],
+ hot:"Langkah mempertahankan kedaulatan ialah soalan KBAT kegemaran. Gunakan teknik KEMPUNAN."},
+{id:"T5B2",f:"T5",n:2,t:"Perlembagaan Persekutuan",
+ sub:["2.1 Latar belakang sejarah","2.2 Sejarah penggubalan","2.3 Ciri utama","2.4 Pindaan 1963 dan 1965"],
+ fakta:["Asas: undang-undang negeri Melayu (contohnya Undang-undang Tubuh Kerajaan Johor 1895) dan undang-undang Inggeris.","Ciri tradisional: pemerintahan beraja, agama Islam, bahasa Melayu, kedudukan istimewa Melayu dan Bumiputera.","Ciri moden: kerajaan persekutuan, demokrasi berparlimen, kewarganegaraan.","Pindaan 1963: Mahkamah Tinggi Borneo, jawatan Yang di-Pertua Negeri, penyesuaian untuk Malaysia.","Pindaan 1965: berkaitan pemisahan Singapura."],
+ hot:"SPM 2024 S7 menguji ciri tradisional dan moden. Ini salah satu topik paling kerap keluar."},
+{id:"T5B3",f:"T5",n:3,t:"Raja Berperlembagaan dan Demokrasi Berparlimen",
+ sub:["3.1 Latar belakang pemerintahan beraja dan demokrasi","3.2 Institusi Majlis Raja-Raja","3.3 Yang di-Pertuan Agong dan Raja","3.4 Amalan demokrasi dan pengasingan kuasa","3.5 Keunikan demokrasi berparlimen Malaysia"],
+ fakta:["Majlis Raja-Raja berasal daripada Durbar Negeri-negeri Melayu Bersekutu (1897).","Yang di-Pertuan Agong ialah Ketua Utama Negara dan Pemerintah Tertinggi Angkatan Tentera.","Pengasingan kuasa: badan perundangan, eksekutif dan kehakiman.","Keunikan: gabungan unsur tradisional dan moden, semak dan imbang, kuasa budi bicara raja."],
+ hot:"Kuasa dan peranan Yang di-Pertuan Agong sering muncul sebagai soalan struktur."},
+{id:"T5B4",f:"T5",n:4,t:"Sistem Persekutuan",
+ sub:["4.1 Latar belakang","4.2 Kuasa Kerajaan Persekutuan dan Negeri","4.3 Kerjasama Kerajaan Persekutuan dan Negeri","4.4 Faktor pengukuhan"],
+ fakta:["Persekutuan berkembang: 1896 (NNMB), 1946, 1948, 1957, 1963.","Senarai Persekutuan, Senarai Negeri dan Senarai Bersama dalam Jadual Kesembilan Perlembagaan.","Kerjasama: pembangunan tanah dan wilayah, Taman Negara, perumahan rakyat, keselamatan (RASCOM di Sarawak, ESSCOM di Sabah).","Pengukuhan: keluhuran perlembagaan, Mesyuarat Menteri Besar dan Ketua Menteri, Majlis Tanah Negara."],
+ hot:"SPM 2024 S3 menguji kuasa Kerajaan Persekutuan dan peranan kerajaan tempatan."},
+{id:"T5B5",f:"T5",n:5,t:"Pembentukan Malaysia",
+ sub:["5.1 Konsep gagasan Malaysia","5.2 Perkembangan idea dan usaha","5.3 Reaksi terhadap pembentukan Malaysia","5.4 Langkah pembentukan","5.5 Perjanjian Malaysia dan pengisytiharan","5.6 Konfrontasi"],
+ fakta:["Tunku Abdul Rahman mengumumkan idea Malaysia di Singapura pada 27 Mei 1961.","Langkah: Jawatankuasa Setia Kawan Malaysia, Suruhanjaya Cobbold (1962), referendum Singapura (1962), Jawatankuasa Antara Kerajaan.","Perjanjian Malaysia ditandatangani di London pada 9 Julai 1963.","Misi PBB meninjau pandangan rakyat Sabah dan Sarawak sebelum Malaysia diisytiharkan pada 16 September 1963.","Konfrontasi Indonesia 1963 hingga 1966; Filipina menuntut Sabah."],
+ hot:"Langkah pembentukan Malaysia ialah soalan esei yang sangat kerap. Hafal urutannya."},
+{id:"T5B6",f:"T5",n:6,t:"Cabaran Selepas Pembentukan Malaysia",
+ sub:["6.1 Cabaran dalaman","6.2 Pemisahan Singapura","6.3 Menangani ancaman komunis","6.4 Isu pembangunan dan ekonomi","6.5 Tragedi hubungan antara kaum"],
+ fakta:["Singapura berpisah daripada Malaysia pada 9 Ogos 1965 kerana faktor politik, ekonomi dan perkauman.","Ancaman komunis di Sarawak ditangani melalui operasi ketenteraan dan Operasi Hammer.","Tugu Negara dibom oleh pengganas komunis pada 1975.","Rancangan Malaysia Pertama (1966 hingga 1970).","Peristiwa 13 Mei 1969 membawa kepada Darurat dan penubuhan Majlis Gerakan Negara (MAGERAN)."],
+ hot:"Faktor pemisahan Singapura dan langkah selepas 13 Mei 1969 sering disoal."},
+{id:"T5B7",f:"T5",n:7,t:"Membina Kesejahteraan Negara",
+ sub:["7.1 Perpaduan dan integrasi nasional","7.2 Dasar Pendidikan Kebangsaan","7.3 Bahasa Melayu","7.4 Dasar Kebudayaan Kebangsaan","7.5 Sukan sebagai alat perpaduan","7.6 Rukun Negara"],
+ fakta:["Laporan Rahman Talib 1960, Laporan Jawatankuasa Kabinet 1979, Falsafah Pendidikan Kebangsaan, Akta Pendidikan 1996.","Akta Bahasa Kebangsaan 1967 menjadikan bahasa Melayu bahasa rasmi tunggal.","Dewan Bahasa dan Pustaka dan Universiti Kebangsaan Malaysia (1970) memperkasa bahasa Melayu.","Dasar Kebudayaan Kebangsaan 1971: berteraskan kebudayaan rakyat asal rantau ini, unsur budaya lain yang sesuai, dan Islam sebagai unsur penting.","Rukun Negara diisytiharkan pada 31 Ogos 1970 dengan lima prinsip."],
+ hot:"SPM 2024 S8 menguji prinsip Dasar Kebudayaan Kebangsaan dan bahasa Melayu."},
+{id:"T5B8",f:"T5",n:8,t:"Membina Kemakmuran Negara",
+ sub:["8.1 Dasar Ekonomi Baru","8.2 Pelaksanaan DEB","8.3 Dasar Pembangunan Nasional","8.4 Pelaksanaan DPN","8.5 Pencapaian DEB dan DPN"],
+ fakta:["Dasar Ekonomi Baru (1971 hingga 1990) mempunyai serampang dua mata: membasmi kemiskinan dan menyusun semula masyarakat.","Pelaksanaan DEB: Rancangan Buku Hijau, FELDA, pembangunan wilayah, pemilikan modal saham, industri kecil dan sederhana.","Dasar Pembangunan Nasional (1991 hingga 2000) meneruskan matlamat DEB dengan pembangunan seimbang.","Agensi: FELDA, MARA, PERNAS, PNB."],
+ hot:"Matlamat DEB dan contoh pelaksanaannya ialah soalan esei yang sangat lazim."},
+{id:"T5B9",f:"T5",n:9,t:"Dasar Luar Malaysia",
+ sub:["9.1 Latar belakang dasar luar","9.2 Asas penggubalan","9.3 Malaysia dalam PBB","9.4 Malaysia dalam Komanwel","9.5 Cabaran","9.6 Malaysia dalam ASEAN","9.7 Malaysia dalam NAM","9.8 Malaysia dalam OIC"],
+ fakta:["Malaysia (Persekutuan Tanah Melayu) menyertai PBB pada 17 September 1957.","Pasukan pengaman Malaysia pertama berkhidmat di Congo pada 1960.","ASEAN ditubuhkan melalui Deklarasi Bangkok pada 8 Ogos 1967; ZOPFAN diisytiharkan di Kuala Lumpur pada 1971.","Tunku Abdul Rahman menjadi Setiausaha Agung pertama OIC.","Malaysia menjadi tuan rumah Sidang Kemuncak NAM 2003 dan Sukan Komanwel 1998."],
+ hot:"SPM 2024 S9 menguji matlamat dan faktor dasar luar."},
+{id:"T5B10",f:"T5",n:10,t:"Kecemerlangan Malaysia di Persada Dunia",
+ sub:["10.1 Isu global kontemporari","10.2 Hubungan ekonomi antarabangsa","10.3 Kemanusiaan dan keamanan","10.4 Kelestarian global","10.5 Wawasan menuju masa hadapan"],
+ fakta:["Isu global: dadah, pertindihan sempadan, kempen antiminyak sawit, pemerdagangan orang, penyakit berjangkit.","Malaysia mengantarabangsakan sistem kewangan Islam.","Bantuan kemanusiaan: Palestin, Syria, tsunami di Acheh dan Sri Lanka.","Deklarasi Langkawi 1989 tentang alam sekitar; Malaysia memperjuangkan Antartika sebagai warisan sejagat."],
+ hot:"Bab ini sesuai untuk soalan KBAT tentang peranan Malaysia di peringkat antarabangsa."}
+];
+
+const EV=[
+{y:"c.1400",s:1400,t:"Kesultanan Melayu Melaka diasaskan",b:"T4B1",d:"Parameswara membuka Melaka, yang berkembang menjadi pusat perdagangan dan penyebaran Islam.",sb:["Kedudukan strategik di Selat Melaka","Pelabuhan terlindung daripada angin monsun"],kn:["Menjadi model negara bangsa awal","Sistem pentadbiran dan undang-undang diwarisi negeri Melayu kemudian"]},
+{y:"1688",s:1688,t:"Revolusi Keagungan di England",b:"T4B2",d:"Kuasa raja dihadkan dan kuasa parlimen diperkukuh.",sb:["Pertentangan raja dengan parlimen"],kn:["Idea kerajaan berperlembagaan tersebar","Asas idea nasionalisme Barat"]},
+{y:"1776",s:1776,t:"Revolusi Amerika",b:"T4B2",d:"Tiga belas tanah jajahan mengisytiharkan kemerdekaan daripada Britain.",sb:["Cukai tanpa perwakilan"],kn:["Idea hak rakyat dan kemerdekaan menjadi inspirasi dunia"]},
+{y:"1789",s:1789,t:"Revolusi Perancis",b:"T4B2",d:"Rakyat menentang pemerintahan mutlak dengan slogan kebebasan, kesamarataan dan persaudaraan.",sb:["Ketidakadilan sosial dan krisis kewangan"],kn:["Idea nasionalisme moden tersebar ke Eropah dan Asia"]},
+{y:"1896",s:1896,t:"Negeri-negeri Melayu Bersekutu",b:"T5B4",d:"Perak, Selangor, Negeri Sembilan dan Pahang disatukan di bawah pentadbiran British.",sb:["Keperluan British menyelaraskan pentadbiran"],kn:["Bentuk awal sistem persekutuan di Tanah Melayu"]},
+{y:"1914",s:1914,t:"Perang Dunia Pertama meletus",b:"T4B3",d:"Perang antara Pakatan Tiga dan Perikatan Tiga berlangsung sehingga 1918.",sb:["Persaingan kuasa imperialis","Sistem pakatan","Krisis Balkan"],kn:["Perjanjian Versailles 1919","Kejatuhan beberapa sistem beraja dan kemunculan negara baharu"]},
+{y:"1926",s:1926,t:"Kesatuan Melayu Singapura ditubuhkan",b:"T4B2",d:"Diasaskan oleh Mohd Eunos Abdullah, persatuan politik Melayu yang awal.",sb:["Kesedaran memajukan orang Melayu"],kn:["Mendorong penubuhan persatuan Melayu negeri lain"]},
+{y:"1938",s:1938,t:"Kesatuan Melayu Muda ditubuhkan",b:"T4B2",d:"Diasaskan oleh Ibrahim Haji Yaakob, berhaluan radikal dan antipenjajah.",sb:["Pengaruh nasionalisme Indonesia","Golongan berpendidikan Melayu"],kn:["Menanam semangat menuntut kemerdekaan"]},
+{y:"1939",s:1939,t:"Perang Dunia Kedua di Eropah",b:"T4B3",d:"Jerman menyerang Poland pada September 1939; Britain dan Perancis mengisytiharkan perang.",sb:["Ideologi Nazi dan Fasis","Tidak puas hati terhadap Perjanjian Versailles","Kegagalan Liga Bangsa"],kn:["Perang merebak ke Asia Pasifik","Penubuhan Pertubuhan Bangsa-Bangsa Bersatu"]},
+{y:"8 Dis 1941",s:1941,t:"Jepun mendarat di Kota Bharu",b:"T4B3",d:"Permulaan pendudukan Jepun di Tanah Melayu.",sb:["Mendapatkan bahan mentah seperti bijih timah dan getah","Kedudukan strategik"],kn:["British berundur; Singapura jatuh 15 Februari 1942"]},
+{y:"1945",s:1945,t:"Jepun menyerah kalah",b:"T4B3",d:"Jepun menyerah selepas pengeboman Hiroshima dan Nagasaki; BMA mentadbir bermula September 1945.",sb:["Kekalahan Jepun dalam Perang Pasifik"],kn:["Kekosongan kuasa dan keganasan Bintang Tiga","Penubuhan BMA"]},
+{y:"1 Apr 1946",s:1946.25,t:"Malayan Union diisytiharkan",b:"T4B4",d:"Negeri-negeri Melayu dan Negeri-negeri Selat (kecuali Singapura) disatukan dengan Edward Gent sebagai gabenor.",sb:["British mahu pentadbiran berpusat dan menjimatkan kos"],kn:["Bantahan besar-besaran orang Melayu","Penubuhan UMNO pada 11 Mei 1946"]},
+{y:"11 Mei 1946",s:1946.36,t:"UMNO ditubuhkan",b:"T4B4",d:"Ditubuhkan di Johor Bahru dalam Kongres Melayu ketiga, dipimpin Dato' Onn Jaafar.",sb:["Menentang Malayan Union"],kn:["Menyatukan orang Melayu","Membawa kepada PTM 1948"]},
+{y:"1946",s:1946.5,t:"Sarawak dan Sabah diserahkan kepada British",b:"T4B4",d:"Sarawak menjadi tanah jajahan mahkota pada 1 Julai 1946 dan Sabah pada 15 Julai 1946.",sb:["Kerosakan akibat perang dan kos pembangunan yang tinggi"],kn:["Gerakan antipenyerahan di Sarawak","Pembunuhan Duncan Stewart oleh Rosli Dhobi pada 1949"]},
+{y:"1 Feb 1948",s:1948.08,t:"Persekutuan Tanah Melayu 1948",b:"T4B5",d:"Menggantikan Malayan Union dengan kuasa Raja Melayu dipulihkan.",sb:["Bantahan terhadap Malayan Union","Cadangan Jawatankuasa Kerja"],kn:["Kedudukan istimewa Melayu dijamin","Syarat kewarganegaraan diperketat"]},
+{y:"16 Jun 1948",s:1948.46,t:"Darurat diisytiharkan",b:"T4B6",d:"Diisytiharkan selepas pembunuhan tiga pengurus ladang Eropah di Sungai Siput, Perak.",sb:["Keganasan Parti Komunis Malaya"],kn:["Rancangan Briggs","Penubuhan kampung baru","Darurat berakhir 31 Julai 1960"]},
+{y:"1949",s:1949,t:"Jawatankuasa Hubungan Antara Kaum",b:"T4B7",d:"Ditubuhkan untuk merapatkan hubungan dan mencari persefahaman antara kaum.",sb:["British mahu kerjasama kaum sebelum memberi kemerdekaan"],kn:["Asas kerjasama politik antara kaum"]},
+{y:"1950",s:1950,t:"Rancangan Briggs",b:"T4B6",d:"Penduduk di pinggir hutan dipindahkan ke kampung baru.",sb:["Memutuskan bekalan makanan dan maklumat kepada komunis"],kn:["Komunis semakin lemah","Kampung baru dibina di seluruh negara"]},
+{y:"1951",s:1951,t:"Sistem Ahli; Laporan Barnes dan Fenn-Wu",b:"T4B7",d:"Pemimpin tempatan dilantik mengetuai jabatan kerajaan; dua laporan pendidikan dibentangkan.",sb:["Persediaan ke arah berkerajaan sendiri"],kn:["Ordinan Pelajaran 1952"]},
+{y:"1952",s:1952,t:"Pilihan raya Majlis Perbandaran Kuala Lumpur",b:"T4B8",d:"UMNO dan MCA bekerjasama dan menang besar.",sb:["Strategi menghadapi parti lain"],kn:["Lahirnya Parti Perikatan"]},
+{y:"27 Jul 1955",s:1955.5,t:"Pilihan raya umum pertama",b:"T4B8",d:"Perikatan memenangi 51 daripada 52 kerusi Majlis Perundangan Persekutuan.",sb:["Tuntutan kerajaan sendiri"],kn:["Tunku Abdul Rahman menjadi Ketua Menteri","Membuka jalan rundingan kemerdekaan"]},
+{y:"Dis 1955",s:1955.95,t:"Rundingan Baling",b:"T4B6",d:"Tunku Abdul Rahman berunding dengan Chin Peng, tetapi rundingan gagal.",sb:["Usaha menamatkan Darurat secara aman"],kn:["Tunku tegas menuntut komunis menyerah tanpa syarat"]},
+{y:"1956",s:1956,t:"Rundingan London dan Suruhanjaya Reid",b:"T4B9",d:"Rombongan kemerdekaan berunding di London; Suruhanjaya Reid merangka perlembagaan.",sb:["Desakan kemerdekaan"],kn:["Perlembagaan Persekutuan Tanah Melayu 1957"]},
+{y:"31 Ogos 1957",s:1957.66,t:"Kemerdekaan Persekutuan Tanah Melayu",b:"T4B10",d:"Tunku Abdul Rahman memasyhurkan kemerdekaan di Stadium Merdeka.",sb:["Perjuangan politik dan kerjasama kaum"],kn:["Negara berdaulat","Menyertai PBB pada 17 September 1957"]},
+{y:"27 Mei 1961",s:1961.4,t:"Idea Malaysia diumumkan",b:"T5B5",d:"Tunku Abdul Rahman mencadangkan gagasan Malaysia di Singapura.",sb:["Keselamatan","Keseimbangan kaum","Mempercepat kemerdekaan Borneo"],kn:["Jawatankuasa Setia Kawan Malaysia","Suruhanjaya Cobbold 1962"]},
+{y:"9 Jul 1963",s:1963.5,t:"Perjanjian Malaysia ditandatangani",b:"T5B5",d:"Ditandatangani di London oleh wakil Britain, PTM, Singapura, Sarawak dan Sabah.",sb:["Hasil Suruhanjaya Cobbold dan Jawatankuasa Antara Kerajaan"],kn:["Pengisytiharan Malaysia"]},
+{y:"16 Sep 1963",s:1963.7,t:"Malaysia diisytiharkan",b:"T5B5",d:"Malaysia terbentuk selepas misi PBB meninjau pandangan rakyat Sabah dan Sarawak.",sb:["Perjanjian Malaysia"],kn:["Konfrontasi Indonesia 1963 hingga 1966","Tuntutan Filipina ke atas Sabah"]},
+{y:"9 Ogos 1965",s:1965.6,t:"Pemisahan Singapura",b:"T5B6",d:"Singapura keluar daripada Malaysia dan menjadi negara merdeka.",sb:["Perbezaan politik","Isu ekonomi","Ketegangan perkauman"],kn:["Pindaan Perlembagaan 1965"]},
+{y:"8 Ogos 1967",s:1967.6,t:"ASEAN ditubuhkan",b:"T5B9",d:"Deklarasi Bangkok oleh Malaysia, Indonesia, Filipina, Singapura dan Thailand.",sb:["Kestabilan serantau selepas Konfrontasi"],kn:["ZOPFAN 1971","Kerjasama ekonomi dan sosial"]},
+{y:"13 Mei 1969",s:1969.4,t:"Peristiwa 13 Mei",b:"T5B6",d:"Rusuhan kaum selepas pilihan raya umum 1969.",sb:["Jurang ekonomi antara kaum","Isu politik perkauman"],kn:["MAGERAN","Rukun Negara 1970","Dasar Ekonomi Baru 1971"]},
+{y:"31 Ogos 1970",s:1970.66,t:"Rukun Negara diisytiharkan",b:"T5B7",d:"Ideologi kebangsaan dengan lima prinsip untuk perpaduan.",sb:["Peristiwa 13 Mei 1969"],kn:["Panduan perpaduan rakyat"]},
+{y:"1971",s:1971,t:"Dasar Ekonomi Baru dan Dasar Kebudayaan Kebangsaan",b:"T5B8",d:"DEB dilancarkan untuk tempoh 1971 hingga 1990.",sb:["Ketidakseimbangan ekonomi antara kaum"],kn:["Kadar kemiskinan menurun","Kelas usahawan Bumiputera berkembang"]},
+{y:"1991",s:1991,t:"Dasar Pembangunan Nasional",b:"T5B8",d:"Menggantikan DEB untuk tempoh 1991 hingga 2000 dengan pembangunan seimbang.",sb:["Tamatnya tempoh DEB"],kn:["Meneruskan pembasmian kemiskinan dan penyusunan semula masyarakat"]}
+];
+
+const CARDS=[
+["T4B1","Siapakah pengasas Kesultanan Melayu Melaka?","Parameswara, sekitar tahun 1400."],
+["T4B1","Senaraikan Pembesar Empat Lipatan.","Bendahara, Penghulu Bendahari, Temenggung dan Laksamana."],
+["T4B1","Apakah peranan Temenggung?","Ketua polis dan penjaga keamanan dalam negeri, termasuk kawalan bandar dan pasar."],
+["T4B1","Undang-undang yang mengatur hal pelayaran di Melaka?","Undang-Undang Laut Melaka."],
+["T4B2","Tiga revolusi Barat yang menyebarkan idea nasionalisme?","Revolusi Keagungan 1688, Revolusi Amerika 1776, Revolusi Perancis 1789."],
+["T4B2","Siapakah pengasas Kesatuan Melayu Singapura (1926)?","Mohd Eunos Abdullah."],
+["T4B2","Siapakah pemimpin Kesatuan Melayu Muda (1938)?","Ibrahim Haji Yaakob."],
+["T4B2","Apakah maksud gerakan Islah?","Gerakan pembaharuan Islam yang menyeru umat kembali kepada al-Quran dan sunah serta menolak amalan yang menyeleweng."],
+["T4B3","Bila dan di mana Jepun mula mendarat di Tanah Melayu?","8 Disember 1941 di Kota Bharu, Kelantan."],
+["T4B3","Perjanjian yang menamatkan Perang Dunia Pertama secara rasmi dengan Jerman?","Perjanjian Versailles (1919)."],
+["T4B3","Operasi gerila Pihak Berikat menentang Jepun di Sarawak?","Operasi Semut."],
+["T4B3","Pasukan British yang bekerjasama dengan MPAJA menentang Jepun?","Force 136."],
+["T4B4","Pegawai British yang mendapatkan tandatangan Raja-raja Melayu untuk Malayan Union?","Sir Harold MacMichael."],
+["T4B4","Tarikh penubuhan UMNO?","11 Mei 1946 di Johor Bahru."],
+["T4B4","Siapakah gabenor Malayan Union?","Sir Edward Gent."],
+["T4B4","Siapa yang membunuh Gabenor Sarawak Duncan Stewart pada 1949?","Rosli Dhobi."],
+["T4B5","Tarikh PTM 1948 menggantikan Malayan Union?","1 Februari 1948."],
+["T4B5","Gabungan yang mencadangkan Perlembagaan Rakyat?","PUTERA-AMCJA."],
+["T4B6","Tarikh Darurat diisytiharkan?","16 Jun 1948."],
+["T4B6","Apakah tujuan Rancangan Briggs?","Memindahkan penduduk pinggir hutan ke kampung baru supaya bekalan kepada komunis terputus."],
+["T4B6","Siapakah yang terlibat dalam Rundingan Baling 1955?","Tunku Abdul Rahman, David Marshall dan Tan Cheng Lock berunding dengan Chin Peng."],
+["T4B6","Pasukan polis yang dianggotai Orang Asli semasa Darurat?","Senoi Praaq."],
+["T4B6","Bila Darurat tamat secara rasmi?","31 Julai 1960."],
+["T4B7","Apakah tujuan Sistem Ahli 1951?","Melatih pemimpin tempatan mentadbir sebagai persediaan berkerajaan sendiri."],
+["T4B7","Dua laporan pendidikan tahun 1951?","Laporan Barnes dan Laporan Fenn-Wu."],
+["T4B7","Laporan pendidikan untuk Sarawak dan Sabah pada 1955?","Laporan Woodhead."],
+["T4B8","Bilakah pilihan raya umum pertama Persekutuan Tanah Melayu?","27 Julai 1955."],
+["T4B8","Berapa kerusi dimenangi Perikatan dalam pilihan raya 1955?","51 daripada 52 kerusi."],
+["T4B9","Siapakah pengerusi Suruhanjaya Perlembagaan 1956?","Lord Reid."],
+["T4B10","Di manakah kemerdekaan dimasyhurkan?","Stadium Merdeka, Kuala Lumpur, pada 31 Ogos 1957."],
+["T5B1","Empat ciri negara berdaulat?","Pemerintahan, sempadan, perundangan dan rakyat."],
+["T5B1","Empat jenis kedaulatan dalam buku teks?","Tradisional, moden, undang-undang dan antarabangsa."],
+["T5B2","Ciri tradisional Perlembagaan Persekutuan?","Pemerintahan beraja, agama Islam, bahasa Melayu, kedudukan istimewa Melayu dan Bumiputera."],
+["T5B2","Ciri moden Perlembagaan Persekutuan?","Kerajaan persekutuan, demokrasi berparlimen dan kewarganegaraan."],
+["T5B3","Asal usul Majlis Raja-Raja?","Durbar Negeri-negeri Melayu Bersekutu."],
+["T5B3","Tiga badan dalam pengasingan kuasa?","Badan perundangan, eksekutif dan kehakiman."],
+["T5B4","Tiga senarai pembahagian kuasa dalam Jadual Kesembilan?","Senarai Persekutuan, Senarai Negeri dan Senarai Bersama."],
+["T5B4","Contoh perkara dalam Senarai Negeri?","Tanah, hal ehwal agama Islam, pertanian dan perhutanan, kerajaan tempatan."],
+["T5B5","Bila Tunku mengumumkan idea Malaysia?","27 Mei 1961 di Singapura."],
+["T5B5","Suruhanjaya yang meninjau pendapat rakyat Sabah dan Sarawak pada 1962?","Suruhanjaya Cobbold."],
+["T5B5","Tarikh pembentukan Malaysia?","16 September 1963."],
+["T5B5","Negara yang melancarkan Konfrontasi?","Indonesia, 1963 hingga 1966."],
+["T5B6","Tarikh pemisahan Singapura?","9 Ogos 1965."],
+["T5B6","Badan yang mentadbir negara selepas 13 Mei 1969?","Majlis Gerakan Negara (MAGERAN)."],
+["T5B7","Lima prinsip Rukun Negara?","Kepercayaan kepada Tuhan, Kesetiaan kepada Raja dan Negara, Keluhuran Perlembagaan, Kedaulatan Undang-undang, Kesopanan dan Kesusilaan."],
+["T5B7","Akta yang menjadikan bahasa Melayu bahasa rasmi tunggal?","Akta Bahasa Kebangsaan 1967."],
+["T5B7","Tiga prinsip Dasar Kebudayaan Kebangsaan?","Berteraskan kebudayaan rakyat asal rantau ini; unsur kebudayaan lain yang sesuai diterima; Islam unsur penting."],
+["T5B7","Laporan pendidikan tahun 1960?","Laporan Rahman Talib."],
+["T5B8","Serampang dua mata DEB?","Membasmi kemiskinan tanpa mengira kaum dan menyusun semula masyarakat."],
+["T5B8","Tempoh DEB dan DPN?","DEB 1971 hingga 1990; DPN 1991 hingga 2000."],
+["T5B8","Rancangan untuk meningkatkan pengeluaran makanan pada 1974?","Rancangan Buku Hijau."],
+["T5B9","Tarikh penubuhan ASEAN?","8 Ogos 1967 melalui Deklarasi Bangkok."],
+["T5B9","Maksud ZOPFAN?","Zon Aman, Bebas dan Berkecuali di Asia Tenggara, diisytiharkan di Kuala Lumpur pada 1971."],
+["T5B9","Setiausaha Agung pertama OIC?","Tunku Abdul Rahman."],
+["T5B10","Deklarasi alam sekitar Komanwel pada 1989?","Deklarasi Langkawi."]
+];
+
+const QS=[
+["T4B1","Siapakah pembesar yang bertanggungjawab ke atas perbendaharaan negeri dalam Kesultanan Melayu Melaka?",["Bendahara","Penghulu Bendahari","Temenggung","Laksamana"],1,"Penghulu Bendahari menjaga perbendaharaan dan mengetuai syahbandar. Bendahara pula ketua pentadbiran dan penasihat sultan."],
+["T4B1","Undang-Undang Laut Melaka memberi kuasa penuh di atas kapal kepada",["Laksamana","Syahbandar","Nakhoda","Temenggung"],2,"Di laut, nakhoda dianggap seperti raja di atas kapal."],
+["T4B2","Revolusi manakah yang memperkenalkan slogan kebebasan, kesamarataan dan persaudaraan?",["Revolusi Keagungan","Revolusi Amerika","Revolusi Perancis","Revolusi Perindustrian"],2,"Slogan itu lahir dalam Revolusi Perancis 1789."],
+["T4B2","Kesatuan Melayu Muda ditubuhkan pada 1938 oleh",["Dato' Onn Jaafar","Ibrahim Haji Yaakob","Mohd Eunos Abdullah","Dr Burhanuddin Al Helmi"],1,"KMM diasaskan oleh Ibrahim Haji Yaakob dan berhaluan antipenjajah."],
+["T4B2","Antara berikut, yang manakah faktor kemunculan gerakan nasionalisme di negara kita?",["Penubuhan ASEAN","Peranan media cetak","Dasar Ekonomi Baru","Pembentukan Malaysia"],1,"Akhbar dan majalah menyebarkan kesedaran. Pilihan lain berlaku selepas merdeka."],
+["T4B3","Mengapakah Jepun berminat menakluki Tanah Melayu?",["Mendapatkan bahan mentah seperti bijih timah dan getah","Menyebarkan agama","Membantu British","Membina terusan"],0,"Jepun memerlukan bahan mentah untuk perindustrian dan peperangan."],
+["T4B3","Salah satu sebab Perang Dunia Kedua di Eropah ialah",["Krisis Balkan","Rasa tidak puas hati terhadap Perjanjian Versailles","Pembunuhan Franz Ferdinand","Penubuhan PBB"],1,"Krisis Balkan dan pembunuhan Franz Ferdinand berkaitan Perang Dunia Pertama."],
+["T4B3","Sybil Kathigasu dikenang kerana",["Memimpin MPAJA","Menentang Jepun secara individu dengan membantu gerila","Menandatangani Perjanjian Versailles","Mengasaskan UMNO"],1,"Beliau merawat dan membantu penentang Jepun dan diseksa oleh Kempeitai."],
+["T4B4","Mengapakah orang Melayu menentang Malayan Union?",["Kuasa Raja-raja Melayu dikurangkan","Bahasa Melayu dijadikan bahasa rasmi","Singapura dimasukkan","Darurat diisytiharkan"],0,"Malayan Union mengurangkan kuasa Raja Melayu dan melonggarkan kewarganegaraan. Singapura pula tidak dimasukkan."],
+["T4B4","Pertubuhan yang lahir daripada penentangan terhadap Malayan Union ialah",["MCA","UMNO","PKMM","MIC"],1,"UMNO ditubuhkan pada 11 Mei 1946 untuk menentang Malayan Union."],
+["T4B4","Sarawak diserahkan kepada Kerajaan British pada 1946 oleh",["Charles Vyner Brooke","James Brooke","Duncan Stewart","Harold MacMichael"],0,"Rajah Charles Vyner Brooke menyerahkan Sarawak."],
+["T4B5","Ciri Persekutuan Tanah Melayu 1948 ialah",["Diketuai Gabenor","Diketuai Pesuruhjaya Tinggi British","Kewarganegaraan prinsip jus soli","Raja Melayu hilang kuasa"],1,"PTM 1948 diketuai Pesuruhjaya Tinggi British dan kuasa Raja Melayu dipulihkan."],
+["T4B6","Apakah tujuan utama Rancangan Briggs?",["Membina sekolah","Memutuskan hubungan komunis dengan penduduk","Mengadakan pilihan raya","Membuka tanah FELDA"],1,"Penduduk dipindahkan ke kampung baru supaya komunis kehilangan sokongan."],
+["T4B6","Rundingan Baling 1955 gagal kerana",["Komunis enggan menyerah tanpa syarat","British menarik diri","Tunku tidak hadir","Pilihan raya ditangguhkan"],0,"Chin Peng menolak syarat penyerahan dan mahu PKM diiktiraf."],
+["T4B7","Laporan yang menjadi asas Ordinan Pelajaran 1952 ialah",["Laporan Razak","Laporan Barnes dan Laporan Fenn-Wu","Laporan Rahman Talib","Laporan Woodhead"],1,"Kedua-dua laporan 1951 dipertimbangkan sebelum Ordinan Pelajaran 1952."],
+["T4B7","Sistem Ahli diperkenalkan pada 1951 bertujuan",["Melatih pemimpin tempatan mentadbir","Membentuk tentera","Mengadakan bancian","Menamatkan Darurat"],0,"Pemimpin tempatan dilantik mengetuai jabatan sebagai persediaan berkerajaan sendiri."],
+["T4B8","Parti Perikatan dalam pilihan raya 1955 terdiri daripada",["UMNO, MCA, MIC","UMNO, PAS, MCA","PKMM, API, AWAS","MCA, MIC, IMP"],0,"Gabungan UMNO, MCA dan MIC menang 51 daripada 52 kerusi."],
+["T4B9","Suruhanjaya Reid ditubuhkan untuk",["Merangka perlembagaan Persekutuan Tanah Melayu merdeka","Meninjau pendapat rakyat Sabah","Menyiasat Peristiwa 13 Mei","Mengkaji sistem pendidikan"],0,"Ia menggubal perlembagaan berdasarkan terma rujukan yang dipersetujui."],
+["T4B10","Kemerdekaan dimasyhurkan pada 31 Ogos 1957 di",["Padang Kelab Selangor","Stadium Merdeka","Bangunan Sultan Abdul Samad","Istana Negara"],1,"Pemasyhuran dilakukan oleh Tunku Abdul Rahman di Stadium Merdeka."],
+["T5B1","Antara berikut, yang manakah ciri negara berdaulat?",["Mempunyai sempadan","Mempunyai tentera asing","Bergantung kepada negara lain","Tiada undang-undang"],0,"Empat ciri: pemerintahan, sempadan, perundangan dan rakyat."],
+["T5B1","Langkah mempertahankan kedaulatan negara termasuk",["Memupuk semangat patriotisme","Mengurangkan perpaduan","Membuka sempadan tanpa kawalan","Menghapuskan tentera"],0,"Langkah lain: kestabilan politik, perpaduan dan pertahanan negara."],
+["T5B2","Yang manakah ciri tradisional Perlembagaan Persekutuan?",["Demokrasi berparlimen","Kewarganegaraan","Agama Islam","Kerajaan persekutuan"],2,"Islam, pemerintahan beraja, bahasa Melayu dan kedudukan istimewa ialah ciri tradisional."],
+["T5B2","Pindaan Perlembagaan 1963 mewujudkan",["Mahkamah Tinggi Borneo","Majlis Raja-Raja","Suruhanjaya Reid","Dewan Rakyat"],0,"Pindaan 1963 menyesuaikan perlembagaan untuk Malaysia, termasuk Mahkamah Tinggi Borneo."],
+["T5B3","Majlis Raja-Raja berasal daripada",["Durbar Negeri-negeri Melayu Bersekutu","Majlis Mesyuarat Negeri","Jawatankuasa Kerja","Suruhanjaya Cobbold"],0,"Durbar pertama diadakan di Kuala Kangsar pada 1897."],
+["T5B3","Pengasingan kuasa membahagikan pemerintahan kepada",["Persekutuan, negeri dan tempatan","Perundangan, eksekutif dan kehakiman","Raja, menteri dan rakyat","Tentera, polis dan mahkamah"],1,"Ini membolehkan semak dan imbang antara badan pemerintahan."],
+["T5B4","Hal ehwal tanah terletak di bawah",["Senarai Persekutuan","Senarai Negeri","Senarai Bersama","Jadual Kelapan"],1,"Tanah ialah bidang kuasa negeri."],
+["T5B4","Pertahanan dan hubungan luar terletak di bawah",["Senarai Negeri","Senarai Bersama","Senarai Persekutuan","Kerajaan tempatan"],2,"Kerajaan Persekutuan mengendalikan pertahanan, hubungan luar, keselamatan dalam negeri dan kewangan."],
+["T5B5","Suruhanjaya Cobbold ditubuhkan untuk",["Meninjau pendapat rakyat Sabah dan Sarawak tentang Malaysia","Menggubal perlembagaan 1957","Menamatkan Konfrontasi","Menubuhkan ASEAN"],0,"Laporan Cobbold mendapati sebahagian besar rakyat menyokong Malaysia."],
+["T5B5","Negara yang membantah pembentukan Malaysia melalui Konfrontasi ialah",["Thailand","Indonesia","Brunei","Singapura"],1,"Indonesia melancarkan Konfrontasi 1963 hingga 1966. Filipina pula menuntut Sabah."],
+["T5B5","Perjanjian Malaysia ditandatangani pada",["31 Ogos 1957","9 Julai 1963","16 September 1963","9 Ogos 1965"],1,"Ditandatangani di London pada 9 Julai 1963. Malaysia diisytiharkan 16 September 1963."],
+["T5B6","Peristiwa yang membawa kepada penubuhan MAGERAN ialah",["Pemisahan Singapura","Peristiwa 13 Mei 1969","Konfrontasi","Darurat 1948"],1,"MAGERAN mentadbir negara semasa darurat selepas 13 Mei 1969."],
+["T5B6","Singapura berpisah daripada Malaysia pada",["1963","1965","1967","1969"],1,"Pemisahan berlaku pada 9 Ogos 1965."],
+["T5B7","Rukun Negara diisytiharkan pada",["31 Ogos 1957","16 September 1963","31 Ogos 1970","1 Januari 1971"],2,"Ia diisytiharkan pada Hari Kebangsaan 1970."],
+["T5B7","Akta Bahasa Kebangsaan diluluskan pada",["1957","1963","1967","1996"],2,"Akta 1967 menjadikan bahasa Melayu bahasa rasmi tunggal."],
+["T5B7","Prinsip Dasar Kebudayaan Kebangsaan ialah",["Berteraskan kebudayaan rakyat asal rantau ini","Menolak semua budaya asing","Berteraskan budaya Barat","Mengutamakan budaya bandar"],0,"Unsur budaya lain yang sesuai diterima dan Islam menjadi unsur penting."],
+["T5B8","Matlamat serampang dua mata DEB ialah",["Membasmi kemiskinan dan menyusun semula masyarakat","Mempercepat perindustrian dan eksport","Membina infrastruktur dan pelancongan","Mengurangkan cukai dan subsidi"],0,"DEB dilaksanakan 1971 hingga 1990."],
+["T5B8","Agensi yang membuka tanah baharu untuk peneroka luar bandar ialah",["MARA","FELDA","PERNAS","DBP"],1,"FELDA ditubuhkan pada 1956 untuk pembangunan tanah."],
+["T5B9","ASEAN ditubuhkan melalui",["Deklarasi Kuala Lumpur","Deklarasi Bangkok","Deklarasi Langkawi","Piagam Jakarta"],1,"Deklarasi Bangkok ditandatangani pada 8 Ogos 1967."],
+["T5B9","Setiausaha Agung pertama Pertubuhan Kerjasama Islam (OIC) ialah",["Tun Abdul Razak","Tunku Abdul Rahman","Tun Hussein Onn","Tun Dr Mahathir Mohamad"],1,"Tunku menjadi Setiausaha Agung pertama selepas bersara sebagai Perdana Menteri."],
+["T5B10","Deklarasi Langkawi 1989 berkaitan dengan",["Alam sekitar","Hak asasi manusia","Perdagangan bebas","Keselamatan maritim"],0,"Ia diisytiharkan dalam persidangan Komanwel tentang alam sekitar."],
+["T5B10","Antara isu global yang dihadapi Malaysia ialah",["Kempen antiminyak sawit","Malayan Union","Rancangan Briggs","Perjanjian Versailles"],0,"Pilihan lain ialah peristiwa sejarah, bukan isu global kontemporari."]
+];
+
+const ES=[
+{b:"T4B2",q:"Gerakan nasionalisme di negara kita berkembang pada awal abad ke-20.",parts:["(a) Huraikan faktor kemunculan gerakan nasionalisme di negara kita. [12 markah]","(b) Pada pendapat anda, mengapakah semangat cinta akan negara penting kepada generasi muda hari ini? [8 markah]"],
+ pts:[["Agama / gerakan Islah",["agama","islah","kaum muda","pan-islam"]],["Sistem pendidikan",["pendidikan","sekolah","maktab","sitc"]],["Media cetak (akhbar dan majalah)",["akhbar","majalah","media cetak","al-imam","utusan"]],["Golongan intelektual",["intelektual","cendekiawan","berpendidikan"]],["Penulisan kreatif",["novel","cerpen","sajak","penulisan kreatif"]],["Pengaruh luar dan serantau",["indonesia","timur tengah","jepun","pengaruh luar","turki","mesir"]],["KBAT: kedaulatan / pertahanan negara",["kedaulatan","pertahan"]],["KBAT: perpaduan dan keharmonian",["perpadu","harmoni"]]]},
+{b:"T4B4",q:"Pengenalan Malayan Union pada 1946 mendapat bantahan hebat.",parts:["(a) Nyatakan ciri-ciri Malayan Union. [6 markah]","(b) Jelaskan reaksi penduduk tempatan terhadap Malayan Union. [8 markah]","(c) Apakah pengajaran daripada perpaduan orang Melayu menentang Malayan Union? [6 markah]"],
+ pts:[["Gabenor British sebagai ketua",["gabenor","edward gent"]],["Kuasa Raja Melayu dikurangkan",["kuasa raja","raja-raja melayu","sultan"]],["Kewarganegaraan jus soli / longgar",["jus soli","kewarganegaraan","warganegara"]],["Raja Melayu memulaukan pelantikan Gabenor",["pulau","boikot","tidak hadir"]],["Akhbar Melayu membantah",["akhbar","utusan melayu","majlis"]],["Kongres Melayu dan penubuhan UMNO",["kongres","umno","dato' onn","onn jaafar"]],["Tunjuk perasaan / kain putih",["tunjuk perasaan","demonstrasi","kain putih","berkabung"]],["Pengajaran: perpaduan / pengorbanan",["perpadu","bersatu","pengorbanan","semangat"]]]},
+{b:"T5B2",q:"Perlembagaan Persekutuan menggabungkan unsur tradisional dan moden.",parts:["(a) Huraikan ciri tradisional Perlembagaan Persekutuan. [8 markah]","(b) Jelaskan ciri moden Perlembagaan Persekutuan. [6 markah]","(c) Mengapakah rakyat perlu menghormati perlembagaan? [6 markah]"],
+ pts:[["Pemerintahan beraja / kesultanan",["raja","sultan","agong","beraja"]],["Agama Islam agama Persekutuan",["islam","agama persekutuan"]],["Bahasa Melayu bahasa kebangsaan",["bahasa melayu","bahasa kebangsaan"]],["Kedudukan istimewa Melayu dan Bumiputera",["kedudukan istimewa","bumiputera","perkara 153"]],["Kerajaan persekutuan",["persekutuan","kerajaan negeri","pembahagian kuasa"]],["Demokrasi berparlimen",["demokrasi","parlimen","pilihan raya"]],["Kewarganegaraan",["kewarganegaraan","warganegara"]],["Keluhuran perlembagaan / undang-undang tertinggi",["undang-undang tertinggi","keluhuran","kontrak sosial"]]]},
+{b:"T4B6",q:"Kerajaan melaksanakan pelbagai langkah untuk menghadapi ancaman komunis semasa Darurat.",parts:["(a) Jelaskan langkah-langkah kerajaan membanteras ancaman komunis. [12 markah]","(b) Pada pendapat anda, bagaimanakah keharmonian kaum membantu negara mencapai status negara maju? [8 markah]"],
+ pts:[["Rancangan Briggs / kampung baru",["briggs","kampung baru"]],["Pendaftaran kebangsaan / kad pengenalan",["kad pengenalan","pendaftaran"]],["Memperkuat pasukan keselamatan",["polis","tentera","home guard","senoi praaq","pengawal kampung"]],["Kawasan Putih dan Hitam",["kawasan putih","kawasan hitam"]],["Perang saraf / tawaran pengampunan",["perang saraf","pengampunan","hadiah wang","risalah"]],["Undang-undang darurat / perintah berkurung",["undang-undang darurat","perintah berkurung","penahanan"]],["Rundingan Baling",["baling","rundingan"]],["KBAT: pelabur dan pembangunan ekonomi",["pelabur","ekonomi","pembangunan"]]]},
+{b:"T5B5",q:"Pembentukan Malaysia pada 1963 melalui beberapa langkah penting.",parts:["(a) Huraikan langkah-langkah ke arah pembentukan Malaysia. [12 markah]","(b) Pada pendapat anda, apakah kepentingan semangat setia kawan dalam kalangan negeri di Malaysia? [8 markah]"],
+ pts:[["Pengumuman idea oleh Tunku (27 Mei 1961)",["tunku","1961","27 mei"]],["Jawatankuasa Setia Kawan Malaysia",["setia kawan","jskm"]],["Suruhanjaya Cobbold",["cobbold"]],["Referendum Singapura",["referendum","pungutan suara"]],["Jawatankuasa Antara Kerajaan",["antara kerajaan","lansdowne"]],["Perjanjian Malaysia 9 Julai 1963",["perjanjian malaysia","9 julai","london"]],["Misi Pertubuhan Bangsa-Bangsa Bersatu",["pbb","bangsa-bangsa bersatu","michelmore"]],["KBAT: perpaduan / kestabilan",["perpadu","stabil","harmoni"]]]},
+{b:"T5B8",q:"Dasar Ekonomi Baru diperkenalkan pada 1971.",parts:["(a) Nyatakan matlamat Dasar Ekonomi Baru. [4 markah]","(b) Huraikan pelaksanaan Dasar Ekonomi Baru. [10 markah]","(c) Bagaimanakah anda boleh menyumbang kepada kemakmuran negara? [6 markah]"],
+ pts:[["Membasmi kemiskinan",["membasmi kemiskinan","kemiskinan"]],["Menyusun semula masyarakat",["menyusun semula","penyusunan semula"]],["FELDA / pembangunan tanah",["felda","felcra","tanah"]],["Rancangan Buku Hijau",["buku hijau"]],["Agensi kerajaan (MARA, PERNAS, PNB)",["mara","pernas","pnb","amanah saham"]],["Pembangunan wilayah",["wilayah","bandar baru","dara","kejora"]],["Pendidikan dan tenaga mahir",["pendidikan","biasiswa","kemahiran"]],["KBAT: sumbangan individu",["usahawan","berjimat","menabung","inovasi","rajin"]]]}
+];
+
+/* ================= STATE ================= */
+const KEY="jejak.v1";
+let S={box:{},quiz:{}};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const babOf=id=>BAB.find(b=>b.id===id);
+const babLabel=id=>{const b=babOf(id);return (b.f==="T4"?"T4":"T5")+" Bab "+b.n};
+const tag=id=>`<span class="tag ${babOf(id).f.toLowerCase()}">${babLabel(id)}</span>`;
+
+$("nEv").textContent=EV.length;$("nCard").textContent=CARDS.length;$("nQ").textContent=QS.length;$("nE").textContent=ES.length;
+
+/* ================= HERO RAIL ================= */
+const railPick=[0,3,6,9,11,15,23,26,29];
+$("rail").innerHTML=railPick.map((i,k)=>{const e=EV[i];return `<button class="yr" style="left:${(5+k*90/(railPick.length-1)).toFixed(1)}%" data-i="${i}"><em>${esc(e.y.replace(/^.* (\d{4})$/,"$1"))}</em><i></i><small>${esc(e.t.split(" ").slice(0,3).join(" "))}</small></button>`}).join("");
+$("rail").addEventListener("click",e=>{const b=e.target.closest(".yr");if(!b)return;tlFilter="all";drawTL();pickEv(+b.dataset.i);$("masa").scrollIntoView({behavior:"smooth"})});
+
+/* ================= TIMELINE ================= */
+let tlFilter="all",cur=0;
+const visEv=()=>EV.map((e,i)=>({e,i})).filter(x=>tlFilter==="all"||babOf(x.e.b).f===tlFilter);
+function drawTL(){
+ document.querySelectorAll("#tlF .btn").forEach(b=>b.classList.toggle("on",b.dataset.f===tlFilter));
+ $("tl").innerHTML=visEv().map(({e,i})=>`<button class="ev${i===cur?" sel":""}" data-i="${i}"><span class="d">${esc(e.y)}</span><span class="t">${esc(e.t)}</span>${tag(e.b)}</button>`).join("");
+}
+function pickEv(i){
+ cur=i;const e=EV[i];
+ document.querySelectorAll(".ev").forEach(b=>b.classList.toggle("sel",+b.dataset.i===i));
+ const el=document.querySelector(`.ev[data-i="${i}"]`),tl=$("tl");if(el)tl.scrollTo({left:el.offsetLeft-tl.offsetLeft-(tl.clientWidth-el.offsetWidth)/2,behavior:"smooth"});
+ $("det").innerHTML=`<div><h4>${esc(e.y)} · ${babLabel(e.b)}: ${esc(babOf(e.b).t)}</h4><h3>${esc(e.t)}</h3><p style="margin:0">${esc(e.d)}</p></div>
+ <div><h4>Sebab</h4><ul>${e.sb.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+ <div><h4>Kesan</h4><ul>${e.kn.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;
+}
+$("tlF").addEventListener("click",e=>{const b=e.target.closest(".btn");if(!b)return;tlFilter=b.dataset.f;drawTL();const v=visEv();if(!v.some(x=>x.i===cur))pickEv(v[0].i);else pickEv(cur)});
+$("tl").addEventListener("click",e=>{const b=e.target.closest(".ev");if(b)pickEv(+b.dataset.i)});
+const step=d=>{const v=visEv();let k=v.findIndex(x=>x.i===cur);k=Math.max(0,Math.min(v.length-1,k+d));pickEv(v[k].i)};
+$("tlPrev").onclick=()=>step(-1);$("tlNext").onclick=()=>step(1);
+$("tl").addEventListener("keydown",e=>{if(e.key==="ArrowRight"){step(1);e.preventDefault()}if(e.key==="ArrowLeft"){step(-1);e.preventDefault()}});
+drawTL();pickEv(0);
+
+/* ================= CHAPTERS ================= */
+let chOpen="T4B1";
+const hashOf=id=>id.toLowerCase().replace("b","-bab-");
+const idOfHash=h=>{const m=/^t([45])-bab-(\d+)$/.exec(h);return m?`T${m[1]}B${m[2]}`:null};
+const grp=f=>BAB.filter(b=>b.f===f);
+$("side").innerHTML=["T4","T5"].map(f=>`<h4>Tingkatan ${f.slice(1)}</h4>`+grp(f).map(b=>`<button class="ch ${f.toLowerCase()}" data-id="${b.id}"><span class="n">${b.n}</span><span>${esc(b.t)}</span></button>`).join("")).join("");
+$("chips").innerHTML=BAB.map(b=>`<button data-id="${b.id}">${babLabel(b.id)}</button>`).join("");
+function drawCh(hl){
+ const o=babOf(chOpen),i=BAB.indexOf(o),prev=BAB[i-1],next=BAB[i+1];
+ document.querySelectorAll("#side .ch,#chips button").forEach(b=>b.classList.toggle("on",b.dataset.id===chOpen));
+ const c=document.querySelector(`#chips button[data-id="${chOpen}"]`),cp=$("chips");if(c&&cp.clientWidth)cp.scrollLeft=c.offsetLeft-cp.offsetLeft-(cp.clientWidth-c.offsetWidth)/2;
+ const evs=EV.filter(e=>e.b===o.id),cs=CARDS.filter(c=>c[0]===o.id),qn=QS.filter(q=>q[0]===o.id).length;
+ const mk=s=>{let t=esc(s);if(hl){const re=new RegExp("("+hl.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","ig");t=t.replace(re,"<mark>$1</mark>")}return t};
+ $("page").innerHTML=`<div class="phead ${o.f.toLowerCase()}"><span class="k">Tingkatan ${o.f.slice(1)} · Bab ${o.n}</span><h3>${esc(o.t)}</h3><p><b>Sering diuji:</b> ${mk(o.hot)}</p></div>
+ <div class="pgrid">
+ <div class="pbox"><h4>Subtopik (DSKP)</h4><ul class="sub">${o.sub.map(s=>`<li>${mk(s)}</li>`).join("")}</ul></div>
+ <div class="pbox"><h4>Fakta mesti ingat</h4><ul>${o.fakta.map(s=>`<li>${mk(s)}</li>`).join("")}</ul></div>
+ ${evs.length?`<div class="pbox"><h4>Peristiwa dalam bab ini</h4>${evs.map(e=>`<div class="mini"><b>${esc(e.y)}</b><span>${mk(e.t)}</span></div>`).join("")}</div>`:""}
+ <div class="pbox"><h4>Soal diri: ${cs.length} kad, ${qn} soalan kuiz</h4>${cs.slice(0,3).map(c=>`<div class="mini"><span>${mk(c[1])}</span></div>`).join("")}
+ <div class="flt" style="margin:14px 0 0"><button class="btn pri" data-go="kad" data-b="${o.id}">Buka kad bab ini</button><button class="btn" data-go="kuiz" data-b="${o.id}">Kuiz bab ini</button></div></div>
+ </div>
+ <div class="pnav">${prev?`<button class="btn" data-id="${prev.id}">← ${babLabel(prev.id)}</button>`:"<span></span>"}${next?`<button class="btn pri" data-id="${next.id}">${babLabel(next.id)} →</button>`:""}</div>`;
+}
+function openCh(id,hl,scroll){chOpen=id;drawCh(hl);try{history.replaceState(null,"","#"+hashOf(id))}catch(e){}if(scroll)$("bab").scrollIntoView({behavior:"smooth"})}
+const chClick=e=>{
+ const g=e.target.closest("[data-go]");
+ if(g){const b=g.dataset.b;if(g.dataset.go==="kad"){$("fcBab").value=b;newCard()}else{$("qBab").value=b;startQuiz()}$(g.dataset.go).scrollIntoView({behavior:"smooth"});return}
+ const c=e.target.closest("[data-id]");if(!c)return;openCh(c.dataset.id,null,e.currentTarget.id==="page");
+};
+["side","chips","page"].forEach(i=>$(i).addEventListener("click",chClick));
+const fromHash=()=>{const id=idOfHash(location.hash.slice(1));if(id){chOpen=id;drawCh();$("bab").scrollIntoView()}};
+addEventListener("hashchange",fromHash);
+drawCh();if(location.hash)setTimeout(fromHash,0);
+
+/* ================= SEARCH ================= */
+const IDX=[];
+BAB.forEach(b=>{IDX.push({b:b.id,k:"Bab",t:b.t});b.sub.forEach(s=>IDX.push({b:b.id,k:"Subtopik",t:s}));b.fakta.forEach(s=>IDX.push({b:b.id,k:"Fakta",t:s}))});
+EV.forEach(e=>IDX.push({b:e.b,k:"Peristiwa "+e.y,t:e.t+". "+e.d}));
+CARDS.forEach(c=>IDX.push({b:c[0],k:"Kad fakta",t:c[1]+" "+c[2]}));
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+let lastQ="";
+function doSearch(){
+ const q=$("cari").value.trim();lastQ=q;const box=$("hasil");
+ if(q.length<2){box.hidden=true;return}
+ const words=norm(q).split(/\s+/);
+ const res=IDX.filter(r=>{const n=norm(r.t+" "+babOf(r.b).t);return words.every(w=>n.includes(w))}).slice(0,12);
+ const re=new RegExp("("+q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","ig");
+ box.innerHTML=res.length?res.map(r=>`<button data-id="${r.b}"><small>${babLabel(r.b)} · ${esc(r.k)}</small>${esc(r.t).replace(re,"<mark>$1</mark>")}</button>`).join(""):`<p>Tiada hasil untuk "${esc(q)}". Cuba kata kunci lain, contohnya nama tokoh atau tahun.</p>`;
+ box.hidden=false;
+}
+$("cari").addEventListener("input",doSearch);
+$("cari").addEventListener("keydown",e=>{if(e.key==="Enter"){const f=$("hasil").querySelector("button");if(f)f.click()}if(e.key==="Escape")$("hasil").hidden=true;if(e.key==="ArrowDown"){const f=$("hasil").querySelector("button");if(f){f.focus();e.preventDefault()}}});
+$("hasil").addEventListener("keydown",e=>{const b=e.target.closest("button");if(!b)return;if(e.key==="ArrowDown"&&b.nextElementSibling){b.nextElementSibling.focus();e.preventDefault()}if(e.key==="ArrowUp"){(b.previousElementSibling||$("cari")).focus();e.preventDefault()}});
+$("hasil").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("hasil").hidden=true;openCh(b.dataset.id,lastQ,true)});
+document.addEventListener("click",e=>{if(!e.target.closest(".srch"))$("hasil").hidden=true});
+$("quick").innerHTML=["Malayan Union","Darurat","Merdeka","Perlembagaan","Pembentukan Malaysia","13 Mei","DEB","ASEAN","Rukun Negara"].map(w=>`<button>${w}</button>`).join("");
+$("quick").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("cari").value=b.textContent;doSearch();$("cari").focus()});
+
+/* ================= FLASHCARDS (Leitner) ================= */
+const opts=`<option value="all">Semua bab</option><optgroup label="Tingkatan 4">${BAB.filter(b=>b.f==="T4").map(b=>`<option value="${b.id}">Bab ${b.n}: ${esc(b.t)}</option>`).join("")}</optgroup><optgroup label="Tingkatan 5">${BAB.filter(b=>b.f==="T5").map(b=>`<option value="${b.id}">Bab ${b.n}: ${esc(b.t)}</option>`).join("")}</optgroup>`;
+$("fcBab").innerHTML=opts;$("qBab").innerHTML=opts;
+let card=null,flipped=false;
+const bx=i=>S.box[i]||1;
+function pool(){const f=$("fcBab").value;return CARDS.map((c,i)=>i).filter(i=>f==="all"||CARDS[i][0]===f)}
+function newCard(){
+ const p=pool();
+ const w=p.map(i=>({i,w:[0,8,4,2,1][bx(i)]}));const tot=w.reduce((a,x)=>a+x.w,0);
+ let r=Math.random()*tot,pick=w[0].i;for(const x of w){r-=x.w;if(r<=0){pick=x.i;break}}
+ if(p.length>1&&pick===card)pick=p[(p.indexOf(pick)+1)%p.length];
+ card=pick;flipped=false;drawCard();drawBoxes();
+}
+function drawCard(){
+ const c=CARDS[card];const fc=$("fc");fc.classList.toggle("back",flipped);
+ fc.innerHTML=flipped?`<small>${babLabel(c[0])} · Jawapan</small><span class="a">${esc(c[2])}</span><small>Adakah anda ingat?</small>`:`<small>${babLabel(c[0])} · Kotak ${bx(card)}</small><span class="q">${esc(c[1])}</span><small>Tekan untuk lihat jawapan</small>`;
+ $("grade").hidden=!flipped;
+}
+function drawBoxes(){const p=pool();$("boxes").innerHTML=[1,2,3,4].map(n=>`<div><b>${p.filter(i=>bx(i)===n).length}</b>Kotak ${n}</div>`).join("")}
+$("fc").onclick=()=>{flipped=!flipped;drawCard()};
+$("gYes").onclick=()=>{S.box[card]=Math.min(4,bx(card)+1);save();newCard();drawHeat()};
+$("gNo").onclick=()=>{S.box[card]=1;save();newCard();drawHeat()};
+$("fcBab").onchange=newCard;
+newCard();
+
+/* ================= QUIZ ================= */
+let round=[],qi=0,score=0,answered=false;
+function startQuiz(){
+ const f=$("qBab").value;let p=QS.map((q,i)=>i).filter(i=>f==="all"||QS[i][0]===f);
+ for(let i=p.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[p[i],p[j]]=[p[j],p[i]]}
+ round=p.slice(0,10);qi=0;score=0;drawQ();
+}
+function drawQ(){
+ $("qProg").style.width=(qi/round.length*100)+"%";
+ if(qi>=round.length){
+  $("qc").innerHTML=`<h3 style="font-size:28px">${score} / ${round.length}</h3><p>${score/round.length>=.8?"Bagus. Bab ini hampir mantap.":score/round.length>=.5?"Sederhana. Ulang kaji fakta yang tersilap.":"Perlu ulang kaji. Cuba kad fakta bab ini dahulu."}</p><button class="btn pri" id="qAgain">Pusingan lagi</button>`;
+  $("qAgain").onclick=startQuiz;return;
+ }
+ const q=QS[round[qi]];answered=false;
+ $("qc").innerHTML=`<div>${tag(q[0])} <span style="color:var(--mute);font-size:14px">Soalan ${qi+1} daripada ${round.length}</span></div><div class="stem">${esc(q[1])}</div>${q[2].map((o,k)=>`<button class="opt" data-k="${k}">${"ABCD"[k]}. ${esc(o)}</button>`).join("")}<div id="qWhy"></div>`;
+}
+$("qc").addEventListener("click",e=>{
+ const o=e.target.closest(".opt");if(!o||answered)return;answered=true;
+ const q=QS[round[qi]],k=+o.dataset.k,ok=k===q[3];
+ if(ok)score++;
+ const r=S.quiz[q[0]]||{c:0,t:0};r.t++;if(ok)r.c++;S.quiz[q[0]]=r;save();drawHeat();
+ document.querySelectorAll("#qc .opt").forEach(b=>{const kk=+b.dataset.k;if(kk===q[3])b.classList.add("right");else if(kk===k)b.classList.add("wrong");b.disabled=true});
+ $("qWhy").innerHTML=`<div class="why"><b>${ok?"Betul.":"Belum tepat."}</b> ${esc(q[4])}</div><button class="btn pri" id="qNext" style="margin-top:12px">${qi+1<round.length?"Soalan seterusnya":"Lihat markah"}</button>`;
+ $("qNext").onclick=()=>{qi++;drawQ()};$("qNext").focus();
+});
+$("qStart").onclick=startQuiz;$("qBab").onchange=startQuiz;
+startQuiz();
+
+/* ================= ESSAY ================= */
+$("esq").innerHTML=ES.map((x,i)=>`<option value="${i}">${babLabel(x.b)}: ${esc(babOf(x.b).t)}</option>`).join("");
+const drawEQ=()=>{const x=ES[+$("esq").value];$("eqText").innerHTML=`<p style="margin:0;font-weight:700">${esc(x.q)}</p><ol style="list-style:none;padding:0">${x.parts.map(p=>`<li>${esc(p)}</li>`).join("")}</ol>`;$("eRes").innerHTML=`<h3>Keputusan semakan</h3><p style="color:var(--mute)">Tulis jawapan dan tekan Semak. Isi yang dikesan akan bertukar hijau.</p>`};
+const wc=()=>{const n=($("draf").value.trim().match(/\S+/g)||[]).length;$("wc").textContent=n+" patah perkataan"};
+$("esq").onchange=drawEQ;$("draf").addEventListener("input",wc);
+function check(show){
+ const x=ES[+$("esq").value],t=" "+$("draf").value.toLowerCase()+" ";
+ const hit=x.pts.map(p=>p[1].some(k=>t.includes(k)));
+ const n=hit.filter(Boolean).length;
+ const sents=($("draf").value.match(/[^.!?]+[.!?]/g)||[]).length;
+ const contoh=/contoh|misalnya|seperti/.test(t);
+ const bullets=/^\s*[-•*\d]+[.)]?\s/m.test($("draf").value);
+ let notes=[];
+ if(bullets)notes.push("Jawapan nampak seperti poin. Kertas 2 mesti dalam ayat lengkap dan perenggan.");
+ if(!contoh)notes.push("Tiada perkataan 'contohnya'. Tambah contoh (C) untuk setiap isi.");
+ if(sents&&sents<n*2)notes.push("Huraian nipis: cuba tulis sekurang-kurangnya dua ayat bagi setiap isi (fakta + huraian).");
+ if(n<x.pts.length/2)notes.push("Isi masih kurang. Tekan 'Tunjuk isi skema' untuk melihat apa yang biasa diterima.");
+ $("eRes").innerHTML=`<h3>Keputusan semakan</h3><div class="meter">${n}/${x.pts.length}</div><p style="margin:2px 0 12px;color:var(--mute)">isi skema dikesan</p>
+ ${x.pts.map((p,i)=>`<div class="pt${hit[i]?" y":""}"><b>${hit[i]?"✓":i+1}</b><span>${show||hit[i]?esc(p[0]):"Isi tersembunyi. Cuba fikirkan."}</span></div>`).join("")}
+ ${notes.length?`<div class="why" style="margin-top:14px">${notes.map(esc).join("<br>")}</div>`:""}
+ <p style="font-size:13px;color:var(--mute);margin:12px 0 0">Penyemak hanya mencari kata kunci. Markah sebenar bergantung pada huraian, contoh dan bahasa. Minta guru menyemak esei penuh anda.</p>`;
+}
+$("eCheck").onclick=()=>check(false);$("eModel").onclick=()=>check(true);
+drawEQ();wc();
+
+/* ================= HEATMAP ================= */
+function drawHeat(){
+ let worst=null;
+ $("heat").innerHTML=BAB.map(b=>{
+  const r=S.quiz[b.id];let lv=0,pc="—";
+  if(r&&r.t){const p=r.c/r.t;pc=Math.round(p*100)+"%";lv=p<.5?1:p<.8?2:3;if(!worst||p<worst.p)worst={b,p}}
+  const mast=CARDS.map((c,i)=>i).filter(i=>CARDS[i][0]===b.id);const m=mast.filter(i=>bx(i)>=3).length;
+  return `<div class="cell lv${lv}"><span>${babLabel(b.id)}</span><b>${pc}</b><span>${esc(b.t)} · kad mantap ${m}/${mast.length}</span></div>`}).join("");
+ const untried=BAB.filter(b=>!S.quiz[b.id]);
+ $("nextUp").innerHTML=worst&&worst.p<.8?`<b>Sesi seterusnya:</b> ${babLabel(worst.b.id)}, ${esc(worst.b.t)}. Ketepatan anda ${Math.round(worst.p*100)}%. Buat kad fakta bab ini, kemudian ulang kuiz.`:untried.length?`<b>Sesi seterusnya:</b> cuba kuiz ${babLabel(untried[0].id)}, ${esc(untried[0].t)}. Masih ada ${untried.length} bab yang belum dicuba.`:`<b>Hebat.</b> Semua bab di atas 80%. Teruskan latihan esei Kertas 2.`;
+}
+$("reset").onclick=()=>{if($("reset").dataset.c){S={box:{},quiz:{}};save();drawHeat();drawBoxes();$("reset").textContent="Padam semua rekod";delete $("reset").dataset.c}else{$("reset").dataset.c=1;$("reset").textContent="Tekan sekali lagi untuk padam"}};
+drawHeat();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
